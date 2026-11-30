@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foreign Rights | Hyejiwon Publishing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 해외 판권 담당자에게 건네는 단정한 출판사 카탈로그 — 차분하고 믿음직하게
+   IDEA: 도서전 부스에 놓인 라이츠 카탈로그(rights guide) 한 권
+   PICTURE: 세 브랜드 색의 책 세 권이 쌓인 그림 + 해외로 보내는 항공 라벨
+   COLOUR and TYPE: 종이색 바탕, 혜지원 청록 / 다정다감 노랑 / 북장단 산호, Noto Sans(KR·JP·SC 언어별 전환)
+   LAYOUT: 회사 소개 → 세 브랜드 설명 카드 → 브랜드 탭 → 책 카드(표지 | 정보·설명·판권 현황) → 연락처 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f2,#14171a);--card:light-dark(#ffffff,#1d2125);--ink:light-dark(#1d2226,#eef0f1);
+--mute:light-dark(#5f676d,#a3abb1);--line:light-dark(#e6e0d4,#30363b);
+--hj:#d7322f;--dj:#ffc414;--bj:#6b47c2;--b:var(--hj);--bt:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{word-break:keep-all;overflow-wrap:break-word;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ff);overflow-x:clip}
+html{--ff:"Noto Sans KR",system-ui,sans-serif;scroll-padding-top:72px}
+html[lang=ja]{--ff:"Noto Sans JP",sans-serif;--hw:500}
+html[lang=zh-Hans]{--ff:"Noto Sans SC",sans-serif;--hw:500}
+html[lang=en]{--ff:"Noto Sans KR",system-ui,sans-serif}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+.book h3,.dlg li span{text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.logo{margin-right:auto;display:flex;align-items:center}
+.logo img{height:30px;width:auto;display:block}
+.langs{display:flex;gap:4px;flex-wrap:wrap}
+.langs button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:var(--hw,900);line-height:1.08}
+.hero p{font-size:17px;color:var(--mute);max-width:60ch;margin:18px 0 0}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.stats b{display:block;font-size:28px;font-weight:var(--hw,900);color:var(--hj)}
+.stats span{font-size:14px;color:var(--mute)}
+.pic{aspect-ratio:5/4;width:100%}
+.pic svg{width:100%;height:100%;display:block}
+
+/* brands */
+.brands h2,.list h2{font-size:clamp(24px,3vw,32px);font-weight:var(--hw,900);margin-bottom:20px}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.brand{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .2s}
+.brand:hover{transform:translateY(-3px)}
+.brand .dot{width:48px;height:48px;border-radius:12px;background:var(--c);display:grid;place-items:center}
+.brand h3{font-size:22px;font-weight:var(--hw,900)}
+.brand .kind{font-size:14px;font-weight:700;color:var(--mute)}
+.brand p{margin:0;font-size:15px}
+.brand .go{margin-top:auto;font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:4px}
+
+/* tabs + filter */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:18px}
+.tabs button{min-height:48px;padding:0 18px;border:0;background:none;font-weight:700;font-size:16px;border-bottom:4px solid transparent;margin-bottom:-2px;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--c)}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.cats button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.cats button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--bt)}
+.note{font-size:13px;color:var(--mute);margin:0 0 18px}
+
+/* book card */
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+@media(max-width:1000px){.books{grid-template-columns:minmax(0,1fr)}}
+.book{display:grid;grid-template-columns:140px minmax(0,1fr);gap:clamp(14px,2vw,22px);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.cover{aspect-ratio:3/4.2;border-radius:6px 10px 10px 6px;overflow:hidden;box-shadow:0 10px 24px -12px rgba(0,0,0,.45);background:var(--b);position:relative}
+.cover img{width:100%;height:100%;object-fit:contain;display:block}
+.cover{align-self:center}
+.cover.has-img{background:none;aspect-ratio:auto;box-shadow:none;border-radius:0;overflow:visible}
+.cover.has-img img{height:auto;border-radius:2px;box-shadow:0 10px 22px -12px rgba(0,0,0,.5)}
+.cover .ph{position:absolute;inset:0;padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;color:var(--bt);background:linear-gradient(90deg,rgba(0,0,0,.18) 0 7px,transparent 7px)}
+.cover .ph b{font-size:17px;line-height:1.3;font-weight:var(--hw,900)}
+.cover .ph small{font-size:12px;opacity:.85}
+.book h3{font-size:clamp(18px,1.7vw,22px);line-height:1.25;font-weight:var(--hw,900)}
+.book .sub{color:var(--mute);font-size:15px;margin:4px 0 14px}
+.meta{display:grid;grid-template-columns:auto auto minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 14px}
+.meta div{padding:5px 12px;border-right:1px solid var(--line);display:flex;align-items:baseline;gap:6px}
+.meta div:last-child{border-right:0}
+.meta div:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}
+.meta div:first-child dd{white-space:normal}
+.meta dt{font-size:12px;color:var(--mute)}
+.meta dd{margin:0;font-weight:500;font-size:14px;white-space:nowrap}
+.desc{margin:0 0 14px;white-space:pre-line;font-size:15px;line-height:1.6}
+.desc.todo{color:var(--mute);font-style:italic}
+.rights{border-top:1px dashed var(--line);padding-top:14px}
+.rights h4{margin:0 0 10px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--b) 14%,var(--card));border:1px solid color-mix(in srgb,var(--b) 40%,transparent);font-size:14px}
+.chip b{font-weight:700}
+.chip span{color:var(--mute)}
+.open{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--line);color:var(--mute);margin-left:6px;vertical-align:middle}
+.pager{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:28px}
+.pager button{min-width:44px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:700}
+.pager button[aria-current=page]{background:var(--b);border-color:var(--b);color:var(--bt)}
+.pager button:disabled{opacity:.35;cursor:default}
+.book{position:relative}
+.howto{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--hj);border-radius:14px;padding:18px 22px;margin-bottom:22px}
+.howto h3{font-size:18px;font-weight:var(--hw,900);margin-bottom:10px}
+.howto ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.howto li span{white-space:pre-line}
+.howto li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5}
+.howto li b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px}
+.howto p{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.howto p a,.dlg .hint a{color:var(--hj);font-weight:700}
+@media(max-width:800px){.howto ol{grid-template-columns:minmax(0,1fr)}}
+.pick{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.pick input{width:22px;height:22px;accent-color:var(--b);margin:0;cursor:pointer}
+.book h3{padding-right:44px}
+.tray{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;display:none;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;padding:10px 12px 10px 20px;border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:0 12px 30px -10px rgba(0,0,0,.5);max-width:calc(100% - 24px)}
+.tray.on{display:flex}
+body:has(.ov.on) .tray{display:none}
+.tray b{font-size:15px}
+.tray button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--b);color:var(--bt);font-weight:700}
+.tray .ghost{background:transparent;color:var(--bg);text-decoration:underline;padding:0 8px}
+.ov{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.ov.on{display:flex}
+.dlg{background:var(--card);color:var(--ink);border-radius:18px;max-width:640px;width:100%;padding:clamp(18px,3vw,30px);box-shadow:0 20px 60px -20px rgba(0,0,0,.6)}
+.dlg h2{font-size:24px;font-weight:var(--hw,900);margin-bottom:14px}
+.dlg ol{margin:0 0 18px;padding-left:22px}
+.dlg li{padding:6px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.dlg li span{min-width:0}
+.dlg li small{color:var(--mute);display:block}
+.dlg li button{border:0;background:none;color:var(--mute);font-size:20px;min-width:36px;min-height:36px}
+.dlg fieldset{border:0;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px}
+.dlg legend{font-weight:700;font-size:14px;margin-bottom:8px}
+.dlg fieldset label{display:flex;gap:6px;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer}
+.dlg fieldset label:has(input:checked){border-color:var(--b);background:color-mix(in srgb,var(--b) 14%,var(--card))}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
+.dlg .fld{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.dlg input[type=text],.dlg input[type=email],.dlg textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.dlg textarea{min-height:90px;resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.acts a,.acts button{min-height:46px;padding:0 20px;border-radius:12px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.acts .main{background:var(--hj);border-color:var(--hj);color:#fff}
+.dlg .hint{font-size:13px;color:var(--mute);margin:12px 0 0}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.book h3{padding-right:44px}}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:18px}
+
+/* contact */
+.contact{background:var(--hj);color:#fff}
+.contact h2{font-size:clamp(24px,3vw,32px);font-weight:var(--hw,900)}
+.contact p{margin:10px 0 0;opacity:.92}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:20px;font-size:15px}
+.contact a{color:#fff}
+
+@media(max-width:900px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pic{max-width:420px}}
+@media(max-width:600px){
+ .book{grid-template-columns:minmax(0,1fr)}.cover{width:150px}
+ .meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .meta div{border-right:0;border-bottom:1px solid var(--line)}
+ .meta dd{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.brand{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="i-crane" viewBox="0 0 24 24"><path d="M6.5 16 12 12.5 17.5 16 12 19.5z"/><path d="M7.5 15.4 3.2 5.6 1 6.4 3.4 4.2 4.4 4.8 9.2 14.3z"/><path d="M16.3 15.2 22.6 6.8 23 8.2 17.8 16.2z"/><path d="M10 13.6 13.6 2.2 15.2 14.4z" opacity=".8"/></symbol>
+ <symbol id="i-picture" viewBox="0 0 24 24"><path d="M2 5.2c2.6-1.1 6-1.1 9.2.6v14c-3.2-1.6-6.6-1.6-9.2-.5z"/><path d="M22 5.2c-2.6-1.1-6-1.1-9.2.6v14c3.2-1.6 6.6-1.6 9.2-.5z"/><circle cx="17.5" cy="9" r="1.6" fill="var(--hole,#000)" opacity=".35"/><path d="M14 16.5l2.6-3.4 2 2.2 1.4-1.4 1 1.4v.9c-2.3-.4-4.7-.2-7 .9z" fill="var(--hole,#000)" opacity=".35"/></symbol>
+ <symbol id="i-study" viewBox="0 0 24 24"><path d="M4 3.5A1.5 1.5 0 0 1 5.5 2H16a1 1 0 0 1 1 1v14H5.5A1.5 1.5 0 0 0 4 18.5z"/><path d="M4 18.5A1.5 1.5 0 0 1 5.5 17H17v4H5.5A1.5 1.5 0 0 1 4 19.5z" opacity=".55"/><path d="M15.2 21.6l.6-2.8 5.6-5.6 2.2 2.2-5.6 5.6z"/></symbol>
+ <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4.5L5 22V3a1 1 0 0 1 1-1z"/><path d="M12 6l1.3 2.7 2.9.4-2.1 2 .5 2.9L12 12.6 9.4 14l.5-2.9-2.1-2 2.9-.4z" fill="var(--hole,#000)" opacity=".35"/></symbol>
+</defs></svg>
+<header class="top"><div class="wrap">
+  <div class="logo"><img src="logo.png" alt="Hyejiwon · Dajeongdagam · Bookjangdan" height="30"></div>
+  <div class="langs" id="langs" role="group" aria-label="Language"></div>
+</div></header>
+
+<section class="band hero"><div class="wrap">
+  <div>
+    <h1 id="h1"></h1>
+    <p id="intro"></p>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="pic" aria-hidden="true">
+    <svg viewBox="0 -30 500 400">
+      <ellipse cx="250" cy="352" rx="190" ry="16" fill="#000" opacity=".08"/>
+      <g transform="rotate(-4 250 300)">
+        <rect x="95" y="268" width="310" height="62" rx="6" fill="#d7322f"/>
+        <rect x="95" y="268" width="310" height="10" rx="4" fill="#fff" opacity=".18"/>
+        <rect x="112" y="288" width="120" height="8" rx="4" fill="#fff" opacity=".7"/>
+      </g>
+      <g transform="rotate(3 250 230)">
+        <rect x="120" y="206" width="270" height="56" rx="6" fill="#ffc414"/>
+        <rect x="120" y="206" width="270" height="9" rx="4" fill="#fff" opacity=".35"/>
+        <rect x="138" y="226" width="96" height="8" rx="4" fill="#1d2226" opacity=".55"/>
+      </g>
+      <g transform="rotate(-2 250 170)">
+        <rect x="140" y="150" width="232" height="52" rx="6" fill="#6b47c2"/>
+        <rect x="140" y="150" width="232" height="9" rx="4" fill="#fff" opacity=".25"/>
+        <rect x="158" y="168" width="84" height="8" rx="4" fill="#fff" opacity=".75"/>
+      </g>
+      <g transform="translate(0 22)">
+        <path d="M250 128 C220 112 180 108 150 114 L150 40 C180 34 220 38 250 54 Z" fill="#fff" stroke="#d9d2c4" stroke-width="2"/>
+        <path d="M250 128 C280 112 320 108 350 114 L350 40 C320 34 280 38 250 54 Z" fill="#fff" stroke="#d9d2c4" stroke-width="2"/>
+        <path d="M250 54 V128" stroke="#d9d2c4" stroke-width="2"/>
+        <path d="M168 62 h62 M168 76 h56 M168 90 h60 M270 62 h62 M270 76 h56 M270 90 h60" stroke="#1d2226" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g font-family="Noto Sans KR,Noto Sans JP,Noto Sans SC,sans-serif" font-weight="700" font-size="22" text-anchor="middle"><g transform="translate(0 14)">
+        <g transform="translate(118 30) rotate(-10)"><rect x="-22" y="-22" width="44" height="44" rx="10" fill="#d7322f"/><use href="#i-crane" x="-15" y="-15" width="30" height="30" fill="#fff"/></g>
+        <g transform="translate(196 6) rotate(6)"><rect x="-22" y="-22" width="44" height="44" rx="10" fill="#ffc414"/><use href="#i-picture" x="-15" y="-15" width="30" height="30" fill="#2a2100"/></g>
+        <g transform="translate(304 8) rotate(-6)"><rect x="-22" y="-22" width="44" height="44" rx="10" fill="#6b47c2"/><use href="#i-study" x="-15" y="-15" width="30" height="30" fill="#fff"/></g>
+        <g transform="translate(382 34) rotate(10)"><rect x="-22" y="-22" width="44" height="44" rx="10" fill="#1d2226"/><use href="#i-mark" x="-15" y="-15" width="30" height="30" fill="#fff"/></g></g>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band brands" style="padding-top:0"><div class="wrap">
+  <h2 id="brandsH"></h2>
+  <div class="bgrid" id="bgrid"></div>
+</div></section>
+
+<section class="band list" id="list" style="padding-top:0"><div class="wrap">
+  <div class="howto" id="howto"></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="cats" id="cats"></div>
+  <p class="note" id="sampleNote"></p>
+  <div class="books" id="books"></div>
+  <nav class="pager" id="pager" aria-label="Pages"></nav>
+</div></section>
+
+<div class="tray" id="tray" role="region" aria-live="polite"><b id="trayN"></b><button type="button" id="trayOpen"></button><button type="button" class="ghost" id="trayClear"></button></div>
+<div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgH">
+ <h2 id="dlgH"></h2>
+ <ol id="dlgList"></ol>
+ <fieldset id="dlgType"><legend id="typeL"></legend></fieldset>
+ <div class="grid2">
+  <label class="fld"><span id="lName"></span><input type="text" id="fName" autocomplete="name"></label>
+  <label class="fld"><span id="lCo"></span><input type="text" id="fCo" autocomplete="organization"></label>
+  <label class="fld"><span id="lCountry"></span><input type="text" id="fCountry" autocomplete="country-name"></label>
+  <label class="fld"><span id="lEmail"></span><input type="email" id="fEmail" autocomplete="email"></label>
+ </div>
+ <label class="fld"><span id="lMsg"></span><textarea id="fMsg"></textarea></label>
+ <div class="acts"><a class="main" id="send" href="#" target="_blank" rel="noopener"></a><button type="button" id="copy"></button><button type="button" id="close"></button></div>
+ <p class="hint" id="hint"></p>
+</div></div>
+<section class="band contact"><div class="wrap">
+  <h2 id="cH"></h2>
+  <p id="cP"></p>
+  <div class="row" id="cRow"></div>
+</div></section>
+
+<script>
+{
+/* ===== 1) 화면 글자 (언어별) ===== */
+const LANGS=[["ko","한국어"],["en","EN"],["zh","中文"],["ja","日本語"]];
+const HTMLLANG={en:"en",zh:"zh-Hans",ja:"ja",ko:"ko"};
+const T={
+ko:{howH:"관심 있는 책이 있으신가요? 이렇게 문의해 주세요",howS:["책 카드 오른쪽 위의 체크박스에 체크하세요.\n여러 권을 함께 고를 수 있어요.","화면 아래에 나타나는 [문의 목록 보기]를 누르세요.","판권 문의 또는 PDF 요청을 고르고 정보를 입력한 뒤 [메일 보내기]를 누르면, 바로 메일을 보낼 수 있습니다."],howN:a=>`메일 프로그램이 열리지 않으면 ${a} 로 직접 연락해 주세요.`,pick:"체크박스",selN:n=>`${n}권 선택됨`,view:"문의 목록 보기",clear:"선택 해제",dlgH:"판권 문의 · PDF 요청",typeL:"요청 내용",types:["판권 문의","PDF 요청","판권 문의 + PDF 요청"],lName:"이름",lCo:"회사(출판사)",lCountry:"국가",lEmail:"이메일",lMsg:"추가 메시지 (선택)",send:"메일 보내기",copy:"내용 복사",copied:"복사했어요",close:"닫기",hint:a=>`메일 프로그램(아웃룩 등)이 열리지 않으면 [내용 복사]를 누른 뒤 ${a} 로 보내 주세요.`,none:"선택한 책이 없습니다.",h1:"혜지원 해외 판권 도서 목록",intro:"1989년에 설립된 혜지원은 실용서·그림책·어린이 학습 읽기물을 펴내는 한국 출판사입니다. 세 브랜드에서 지금까지 1,000여 종 이상을 출간했으며, 원서 검토와 저작권 관리는 총괄 편집장이 직접 맡고 있습니다.",
+ stats:[["1989","설립"],["1,000+","누계 출간 종수"],["3","출판 브랜드"]],brandsH:"세 개의 출판 브랜드",go:"도서 보기",
+ f:["제목","지은이","ISBN","페이지","가격"],pp:"쪽",won:n=>"₩"+n.toLocaleString("en-US"),
+ rightsH:"판권 계약 현황",open:"판권 계약 가능 — 문의해 주세요",sample:"예시",todo:"이 언어의 책 소개는 준비 중입니다.",
+ note:"지금 보이는 책 정보와 판권 현황은 형식을 보여 주기 위한 예시입니다.",all:"전체",empty:"이 분야에 등록된 책이 아직 없습니다.",
+ cH:"판권 문의",cP:"번역 출간에 관심 있는 책이 있다면 편하게 연락해 주세요. PDF 원고와 상세 자료를 보내 드립니다.",cName:"총괄 편집장 박혜지",cAddr:"경기도 파주시"},
+en:{howH:"Interested in a title? Here is how to inquire",howS:["Tick the checkbox at the top right of any book.\nYou can select several titles.","Click [View my list] in the bar that appears at the bottom of the screen.","Choose a rights inquiry or PDF request, fill in your details and click [Send email] to send your email right away."],howN:a=>`If your email app does not open, please write to us directly at ${a}.`,pick:"Checkbox",selN:n=>`${n} selected`,view:"View my list",clear:"Clear",dlgH:"Rights inquiry · PDF request",typeL:"Request type",types:["Rights inquiry","PDF request","Rights inquiry + PDF"],lName:"Name",lCo:"Company (publisher)",lCountry:"Country",lEmail:"Email",lMsg:"Message (optional)",send:"Send email",copy:"Copy text",copied:"Copied",close:"Close",hint:a=>`If your email app (e.g. Outlook) does not open, click Copy text and send it to ${a}.`,none:"No titles selected.",h1:"Hyejiwon Rights Catalog",intro:"Founded in 1989, Hyejiwon Publishing Co. is a Korean publisher of practical books, picture books and educational reading for children. Across three imprints we have published more than 1,000 titles to date, and our editor-in-chief personally oversees manuscript review and rights management.",
+ stats:[["1989","Founded"],["1,000+","Titles published"],["3","Imprints"]],brandsH:"Our three imprints",go:"See the books",
+ f:["Title","Author","ISBN","Pages","Price"],pp:"pp.",won:n=>"₩"+n.toLocaleString("en-US"),
+ rightsH:"Rights sold",open:"All rights available — please inquire",sample:"Sample",todo:"Description in English coming soon.",
+ note:"Book details and rights shown here are samples to illustrate the format.",all:"All",empty:"No titles listed in this category yet.",
+ cH:"Rights inquiries",cP:"If a title interests you, we would be glad to send a PDF and full details.",cName:"Hyeji Park, Editor-in-Chief",cAddr:"Paju-si, Gyeonggi-do, Korea"},
+ja:{howH:"気になる本はありますか？お問い合わせ方法",howS:["本のカード右上のチェックボックスにチェックを入れてください。\n複数選べます。","画面下に表示される［リストを見る］を押してください。","版権のお問い合わせかPDFリクエストを選び、情報を入力して［メールを送る］を押すと、すぐにメールを送れます。"],howN:a=>`メールソフトが開かない場合は ${a} まで直接ご連絡ください。`,pick:"チェックボックス",selN:n=>`${n}冊選択中`,view:"リストを見る",clear:"選択解除",dlgH:"版権のお問い合わせ・PDFリクエスト",typeL:"ご依頼内容",types:["版権のお問い合わせ","PDFリクエスト","版権＋PDF"],lName:"お名前",lCo:"会社名（出版社）",lCountry:"国",lEmail:"メールアドレス",lMsg:"メッセージ（任意）",send:"メールを送る",copy:"内容をコピー",copied:"コピーしました",close:"閉じる",hint:a=>`メールソフト（Outlookなど）が開かない場合は「内容をコピー」を押して ${a} へお送りください。`,none:"選択された本はありません。",h1:"Hyejiwon 版権タイトルカタログ",intro:"1989年創業のHyejiwonは、実用書・絵本・子ども向け学習読み物を刊行する韓国の出版社です。3つのブランドからこれまでに1,000点以上を刊行しており、原書の検討と著作権管理は編集長が自ら担当しています。",
+ stats:[["1989","創業"],["1,000+","累計刊行点数"],["3","出版ブランド"]],brandsH:"3つの出版ブランド",go:"タイトルを見る",
+ f:["書名","著者","ISBN","ページ","価格"],pp:"ページ",won:n=>"₩"+n.toLocaleString("en-US"),
+ rightsH:"版権販売実績",open:"版権取得可能 — お問い合わせください",sample:"見本",todo:"日本語の内容紹介は準備中です。",
+ note:"表示中の書籍情報と版権実績はフォーマット確認用の見本です。",all:"すべて",empty:"この分野のタイトルはまだありません。",
+ cH:"版権のお問い合わせ",cP:"ご関心のあるタイトルがございましたら、お気軽にご連絡ください。PDFと詳細資料をお送りします。",cName:"編集長 パク・ヘジ",cAddr:"韓国 京畿道 坡州市"},
+zh:{howH:"有感兴趣的图书吗？咨询方法如下",howS:["勾选图书卡片右上角的复选框。\n可同时选择多本。","点击屏幕下方出现的［查看清单］。","选择版权咨询或申请PDF，填写信息后点击［发送邮件］，即可直接发送邮件。"],howN:a=>`如果邮件程序没有打开，请直接发送邮件至 ${a}。`,pick:"复选框",selN:n=>`已选${n}本`,view:"查看清单",clear:"清除选择",dlgH:"版权咨询 · 申请PDF",typeL:"咨询内容",types:["版权咨询","申请PDF","版权咨询＋PDF"],lName:"姓名",lCo:"公司（出版社）",lCountry:"国家/地区",lEmail:"电子邮箱",lMsg:"留言（选填）",send:"发送邮件",copy:"复制内容",copied:"已复制",close:"关闭",hint:a=>`如果邮件程序（如Outlook）没有打开，请点击“复制内容”后发送至 ${a}。`,none:"尚未选择图书。",h1:"Hyejiwon 版权书目",intro:"Hyejiwon 创立于1989年，是一家出版实用书、绘本及儿童学习读物的韩国出版社。旗下三个品牌迄今已出版图书1,000余种，原版书审阅与版权管理均由总编辑亲自负责。",
+ stats:[["1989","创立"],["1,000+","累计出版品种"],["3","出版品牌"]],brandsH:"三大出版品牌",go:"查看图书",
+ f:["书名","作者","ISBN","页数","定价"],pp:"页",won:n=>"₩"+n.toLocaleString("en-US"),
+ rightsH:"版权输出情况",open:"版权可洽谈 — 欢迎咨询",sample:"示例",todo:"中文内容简介准备中。",
+ note:"此处显示的图书信息与版权情况为格式示例。",all:"全部",empty:"该类别暂无图书。",
+ cH:"版权咨询",cP:"如对某本图书感兴趣，欢迎联系我们，我们将寄送PDF及详细资料。",cName:"总编辑 朴惠智",cAddr:"韩国 京畿道 坡州市"}
+};
+
+/* ===== 2) 브랜드 ===== */
+const BRANDS=[
+{id:"hyejiwon",c:"var(--hj)",ic:"crane",ik:"#fff",name:{ko:"혜지원",en:"Hyejiwon",ja:"Hyejiwon",zh:"Hyejiwon"},
+ kind:{ko:"성인 단행본 · IT · 종이접기 · 요리 · 취미실용",en:"Nonfiction · IT · Origami · Cooking · Hobbies & crafts",ja:"一般書・IT・折り紙・料理・趣味実用",zh:"大众图书 · IT · 折纸 · 烹饪 · 兴趣实用"},
+ text:{ko:"1989년 IT 전문 출판사로 출발한 혜지원은 지금은 성인 단행본, IT, 종이접기, 요리, 취미실용서를 펴내고 있습니다. 각 분야의 저자·전문가와 함께, 독자가 일상에서 바로 배우고 쓸 수 있는 유익하고 실용적인 책을 만듭니다.",
+  en:"Founded in 1989 as an IT publisher, Hyejiwon now publishes general nonfiction, IT, origami, cooking and hobby titles. Working with authors and experts in each field, we create informative, practical books that readers can learn from and use in everyday life.",
+  ja:"1989年にIT専門出版社として創業したHyejiwonは、現在、一般書、IT、折り紙、料理、趣味実用書を刊行しています。各分野の著者・専門家とともに、読者が日々の暮らしの中ですぐに学び、役立てられる実用的な本をつくっています。",
+  zh:"Hyejiwon 于1989年以IT专业出版社起步，现出版大众图书、IT、折纸、烹饪及兴趣实用类图书。我们与各领域的作者和专家合作，打造读者在日常生活中即学即用、实用有益的图书。"},
+ cats:[["origami",{ko:"종이접기",en:"Origami",ja:"折り紙",zh:"折纸"}],["adult",{ko:"성인 단행본",en:"Nonfiction",ja:"一般書",zh:"大众图书"}],["it",{ko:"IT",en:"IT",ja:"IT",zh:"IT"}],["cooking",{ko:"요리",en:"Cooking",ja:"料理",zh:"烹饪"}],["hobby",{ko:"취미실용",en:"Hobbies & crafts",ja:"趣味実用",zh:"兴趣实用"}]]},
+{id:"dajeongdagam",c:"var(--dj)",ic:"picture",ik:"#2a2100",name:{ko:"다정다감",en:"Dajeongdagam",ja:"Dajeongdagam",zh:"Dajeongdagam"},
+ kind:{ko:"그림책",en:"Picture books",ja:"絵本",zh:"绘本"},
+ text:{ko:"2021년에 시작한 그림책 브랜드입니다. 엄마가 된 편집장이 ‘내가 만든 그림책을 아이에게 읽어 주고 싶다’는 마음으로 만들었고, 아이의 상상력과 마음이 자라는 창작·번역 그림책 33권을 펴냈습니다.",
+  en:"Launched in 2021, Dajeongdagam is our picture book imprint. Our editor-in-chief started it after becoming a mother, wishing to read books she had made to her own child. It has published 33 original and translated picture books that nurture children's imagination and emotional growth.",
+  ja:"2021年に立ち上げた絵本ブランドです。母となった編集長が「自分で作った絵本をわが子に読んであげたい」という思いで始め、子どもの想像力と心の成長を育む創作・翻訳絵本を33冊刊行しています。",
+  zh:"Dajeongdagam 是2021年创立的绘本品牌。总编辑在成为母亲后，怀着“想给孩子读自己做的绘本”的心愿创办了它，至今已出版33本培养儿童想象力与情感成长的原创及引进绘本。"}},
+{id:"bookjangdan",c:"var(--bj)",ic:"study",ik:"#fff",name:{ko:"북장단",en:"Bookjangdan",ja:"Bookjangdan",zh:"Bookjangdan"},
+ kind:{ko:"아동 · 청소년 학습 읽기물",en:"Educational reading for children & teens",ja:"児童・ティーン向け学習読み物",zh:"儿童及青少年学习读物"},
+ text:{ko:"어린이와 청소년을 위한 학습 읽기물 브랜드입니다. 교과와 이어지는 지식과 진로 이야기를 재미있게 읽히도록 만들어, 스스로 생각하고 배우는 힘을 길러 줍니다.",
+  en:"Bookjangdan is our imprint of educational reading for children and teens. We turn curriculum-linked knowledge and career topics into engaging reads that build young readers' ability to think and learn on their own.",
+  ja:"子どもとティーンのための学習読み物ブランドです。教科につながる知識や進路の話を楽しく読めるように作り、自分で考え学ぶ力を育てます。",
+  zh:"Bookjangdan 是面向儿童与青少年的学习读物品牌。我们把与课程相关的知识和职业话题做成有趣的读物，培养孩子独立思考与学习的能力。"}}
+];
+
+/* ===== 3) 국가 이름 (판권 현황용) ===== */
+const C={CN:{ko:"중국",en:"China",ja:"中国",zh:"中国大陆"},TW:{ko:"대만",en:"Taiwan",ja:"台湾",zh:"台湾"},JP:{ko:"일본",en:"Japan",ja:"日本",zh:"日本"},
+ US:{ko:"미국",en:"USA",ja:"アメリカ",zh:"美国"},VN:{ko:"베트남",en:"Vietnam",ja:"ベトナム",zh:"越南"},TH:{ko:"태국",en:"Thailand",ja:"タイ",zh:"泰国"},
+ ID:{ko:"인도네시아",en:"Indonesia",ja:"インドネシア",zh:"印度尼西亚"},FR:{ko:"프랑스",en:"France",ja:"フランス",zh:"法国"},ES:{ko:"스페인",en:"Spain",ja:"スペイン",zh:"西班牙"}};
+
+/* ===== 4) 책 목록 — 여기만 채우면 됩니다 =====
+   title/author/desc: 언어별 {ko,en,ja,zh} · cover: 이미지 파일 경로 · rights: [{c:"국가코드",pub:"출판사",year:"연도"}] */
+const BOOKS=[
+{"brand": "hyejiwon", "cat": "hobby", "date": "2022.06", "title": {"ko": "일러스트로 보는 중국 복식 문화와 역사 1", "en": "Illustrated History of Chinese Costume 1: From the Xia, Shang and Zhou to the Song Dynasty", "ja": "イラストで見る中国服飾の文化と歴史1", "zh": "图解中国服饰文化与历史1"}, "author": {"ko": "글림자", "en": "Geulimja"}, "isbn": "9791167640154", "pages": 280, "price": 20000, "desc": {"ko": "중국 고대 하·상·주 시대부터 송나라(1279년)까지의 복식 문화를 일러스트로 살펴보는 책입니다. 전국 시대, 진·한, 위·진·남북조, 당나라, 송나라에 이르기까지 시대와 나라별로 옷의 변화를 소개합니다. 여러 지역의 문화가 섞이며 복식이 서로 영향을 주고받은 과정과, 사회 변화와 사람들의 의식이 옷에 어떻게 드러났는지 쉽고 재미있게 보여 줍니다.", "en": "An illustrated look at Chinese costume culture from the ancient Xia, Shang and Zhou dynasties to the Song dynasty (1279). It traces how clothing changed by era and state, through the Warring States, the Qin and Han, the Wei, Jin and Northern and Southern dynasties, the Tang and the Song. It shows in an easy, engaging way how dress was shaped by the mixing of regional cultures, social change and the mindset of the people.", "ja": "中国古代の夏・殷・周から宋（1279年）までの服飾文化をイラストでたどる本です。戦国時代、秦・漢、魏晋南北朝、唐、宋と、時代や国ごとの服の変化を紹介します。さまざまな地域の文化が交わる中で服飾が影響し合った過程や、社会の変化や人々の意識が服にどう表れたのかを、わかりやすく楽しく見せてくれます。", "zh": "本书以插画梳理从夏、商、周到宋代（1279年）的中国服饰文化。按时代与国家介绍战国、秦汉、魏晋南北朝、唐、宋各时期服装的变化。书中以轻松有趣的方式，展示各地文化交融中服饰的相互影响，以及社会变迁和人们的观念如何体现在服装上。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "hobby", "date": "2021.05", "title": {"ko": "일러스트로 보는 유럽 복식 문화와 역사 2", "en": "Illustrated History of European Costume 2: From Baroque to Art Nouveau", "ja": "イラストで見るヨーロッパ服飾の文化と歴史2", "zh": "图解欧洲服饰文化与历史2"}, "author": {"ko": "글림자", "en": "Geulimja"}, "isbn": "9788983797360", "pages": 280, "price": 20000, "desc": {"ko": "바로크부터 아르누보까지, 유럽 근세와 근대의 옷차림 변화를 일러스트로 살펴보는 책입니다. 화려한 바로크·로코코 시대부터 시민 계층이 성장한 빅토리안 시대까지 시대와 나라별 대표 복식을 정리했습니다. 절대왕정, 귀족 사교 문화, 시민 사회의 성장 같은 역사의 흐름이 옷에 어떻게 드러났는지 쉽고 재미있게 보여 줍니다.", "en": "An illustrated look at how European dress changed from the Baroque era to Art Nouveau. From the opulent Baroque and Rococo periods to the Victorian age, when the middle class rose, it presents the defining costumes of each era and country. It shows, in an easy and engaging way, how historical currents such as absolute monarchy, aristocratic salon culture and the growth of civil society were reflected in clothing.", "ja": "バロックからアール・ヌーヴォーまで、ヨーロッパ近世・近代の装いの変化をイラストでたどる本です。華やかなバロック・ロココ時代から市民階級が成長したヴィクトリア朝まで、時代と国ごとの代表的な服飾をまとめました。絶対王政、貴族の社交文化、市民社会の成長といった歴史の流れが服にどう表れたのかを、わかりやすく楽しく見せてくれます。", "zh": "以插画呈现从巴洛克到新艺术运动时期欧洲近世与近代服饰变迁的书。从华丽的巴洛克、洛可可时代，到市民阶层崛起的维多利亚时代，按时代和国家整理了代表性服饰。书中以轻松有趣的方式，展示绝对君主制、贵族社交文化、市民社会成长等历史潮流如何体现在服装上。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "hobby", "date": "2019.10", "title": {"ko": "일러스트로 보는 유럽 복식 문화와 역사 1", "en": "Illustrated History of European Costume 1: From Antiquity to the Renaissance", "ja": "イラストで見るヨーロッパ服飾の文化と歴史1", "zh": "图解欧洲服饰文化与历史1"}, "author": {"ko": "글림자", "en": "Geulimja"}, "isbn": "9788983790033", "pages": 280, "price": 20000, "desc": {"ko": "고대 그리스·로마에서 고딕 시대를 거쳐 르네상스까지, 유럽 복식의 대표적 특징을 시대별·국가별로 소개하는 책입니다. 민족 이동과 전쟁, 신항로 개척 같은 격변 속에서 옷이 사람들의 삶과 함께 어떻게 변해 왔는지 짚어 줍니다. 풍부한 일러스트로 복식을 통해 그 시대의 삶과 역사를 쉽고 흥미롭게 이해할 수 있습니다.", "en": "This book introduces the defining features of European dress by era and country, from ancient Greece and Rome through the Gothic period to the Renaissance. It traces how clothing changed alongside people's lives amid upheavals such as migrations, wars and the opening of new sea routes. Rich illustrations make it easy and engaging to understand the life and history of each era through its costume.", "ja": "古代ギリシャ・ローマからゴシック時代をへてルネサンスまで、ヨーロッパ服飾の代表的な特徴を時代別・国別に紹介する本です。民族移動や戦争、新航路の開拓といった激動の中で、服が人々の暮らしとともにどう変わってきたのかをたどります。豊富なイラストで、服飾を通してその時代の暮らしと歴史をわかりやすく楽しく理解できます。", "zh": "本书按时代和国家介绍欧洲服饰的代表性特点，从古希腊、古罗马，历经哥特时代，直到文艺复兴。书中梳理了在民族迁徙、战争、新航路开辟等剧变中，服装如何随人们的生活一起变化。丰富的插画让读者通过服饰轻松有趣地了解各个时代的生活与历史。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "hobby", "date": "2019.02", "title": {"ko": "조선 이후 우리옷 한복이야기", "en": "The Story of Hanbok: After Joseon", "ja": "韓服ものがたり 朝鮮以後", "zh": "韩服的故事：朝鲜以后"}, "author": {"ko": "글림자", "en": "Geulimja"}, "isbn": "9788983799838", "pages": 168, "price": 17000, "desc": {"ko": "고대와 조선시대에 이어, 개화기부터 현대까지 근현대 한복의 변화를 그림과 해설로 보여 주는 아트북입니다. 구한말의 격동, 의제 개혁, 해방을 거치며 우리 옷차림이 어떻게 달라졌는지 주제별로 풀어냈습니다. 20세기와 21세기 한복까지 담아, 한복이 한반도의 역사와 함께 발전해 온 문화유산임을 보여 줍니다.", "en": "Following the volumes on ancient times and the Joseon Dynasty, this art book shows how hanbok changed in the modern era, from the opening of Korea to the present, through illustrations and commentary. Organized by theme, it explains how Korean dress transformed through the upheavals of the late Joseon period, dress reforms and liberation. Covering hanbok of the 20th and 21st centuries, it shows hanbok as a cultural heritage that evolved with the history of the Korean Peninsula.", "ja": "古代と朝鮮時代に続き、開化期から現代までの近現代の韓服の変化をイラストと解説で見せるアートブックです。旧韓末の激動、服制改革、解放をへて、装いがどう変わったのかをテーマ別に解き明かします。20世紀・21世紀の韓服まで収め、韓服が朝鮮半島の歴史とともに発展してきた文化遺産であることを伝えます。", "zh": "继古代与朝鲜时代之后，本书以插画和解说呈现从开化期到现代的近现代韩服变迁。按主题讲述韩服如何历经朝鲜王朝末期的动荡、服制改革与光复而改变。书中收录20世纪与21世纪的韩服，展现韩服作为与朝鲜半岛历史共同发展的文化遗产。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2013.04", "title": {"ko": "이글스피릿! 슈퍼 미니카 종이접기", "en": "Eagle Spirit! Super Mini Car Origami", "ja": "イーグルスピリット！スーパーミニカー折り紙", "zh": "雄鹰之魂！超级迷你车折纸"}, "author": {"ko": "최광진", "en": "Choi Kwangjin"}, "isbn": "9788983797841", "pages": 296, "price": 14800, "desc": {"ko": "종이를 접어 아이들이 좋아하는 미니카를 만들고, 3단 합체까지 할 수 있는 그랜드 미니카 종이접기 책입니다. 미니카마다 섬광 공격, 치료 스킬, 태풍 공격 같은 설정이 들어 있어 놀이가 더 즐겁습니다. 카(Car)·윙(Wing)·쉽(Ship) 세 가지 독특한 모양으로 변신하는 재미도 있습니다.", "en": "A Grand Mini Car origami book in which children fold their favorite mini cars and combine them in three stages. Each car comes with its own powers—flash attacks, healing skills, typhoon attacks—making play even more exciting. The cars also take on three unique forms: Car, Wing and Ship.", "ja": "紙を折って子どもが大好きなミニカーを作り、3段合体までできるグランドミニカーの折り紙本です。ミニカーごとに閃光攻撃、回復スキル、台風攻撃などの設定があり、あそびがもっと楽しくなります。カー・ウイング・シップの3つのユニークな形に変身する楽しさもあります。", "zh": "折出孩子们喜爱的迷你车，还能三段合体的超级迷你车折纸书。每辆迷你车都有闪光攻击、治疗技能、台风攻击等设定，玩起来更有趣。还能变身为车（Car）、翼（Wing）、舰（Ship）三种独特造型。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2015.08", "title": {"ko": "미니카 리턴즈 종이접기", "en": "Mini Car Returns Origami", "ja": "ミニカー・リターンズ折り紙", "zh": "迷你车归来折纸"}, "author": {"ko": "최광진", "en": "Choi Kwangjin"}, "isbn": "9788983798657", "pages": 224, "price": 12800, "desc": {"ko": "다시 돌아온 미니카 종이접기 시리즈로, 훨씬 보기 쉬운 전개도와 더 화려해진 디자인을 담았습니다. 아이들이 가장 좋아하는 미니카를 손으로 직접 접으며 촉감과 몰입의 즐거움을 느낄 수 있습니다. 장난감을 사서 노는 것보다 더 오래 남는 놀이 경험을 선물합니다.", "en": "The Mini Car origami series returns, with much easier-to-read diagrams and even flashier designs. Folding children's favorite mini cars by hand, they enjoy the feel of paper and the joy of total focus. It offers a play experience that lasts longer than playing with store-bought toys.", "ja": "ふたたび帰ってきたミニカー折り紙シリーズで、ぐっと見やすくなった展開図と、さらに華やかになったデザインを収録しています。子どもが大好きなミニカーを自分の手で折りながら、紙の手ざわりと夢中になる楽しさを味わえます。買ったおもちゃで遊ぶより長く心に残るあそびの体験を届けます。", "zh": "迷你车折纸系列再度回归，展开图更加清晰易懂，设计也更加华丽。孩子亲手折出最爱的迷你车，感受纸张的触感和专注的乐趣。带来比买玩具更难忘、更持久的游戏体验。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2014.03", "title": {"ko": "트랜스미니카 로봇 종이접기", "en": "Trans Mini Car Robot Origami", "ja": "トランスミニカー・ロボット折り紙", "zh": "变形迷你车机器人折纸"}, "author": {"ko": "최광진", "en": "Choi Kwangjin"}, "isbn": "9788983798152", "pages": 312, "price": 14800, "desc": {"ko": "미니카 종이접기 시리즈의 네 번째 이야기로, 이번에는 미니카가 로봇으로 변신합니다. 비싼 장난감 대신 아이가 직접 접어 만든 변신 미니카로 신나게 놀 수 있습니다. 미니카 고수들도 반할 만한 다양한 변신 작품을 담았습니다.", "en": "The fourth book in the Mini Car origami series—this time, the cars transform into robots. Instead of expensive toys, children can play with transforming mini cars they folded themselves. It is packed with transforming models that even seasoned mini car folders will love.", "ja": "ミニカー折り紙シリーズの第4弾で、今回はミニカーがロボットに変身します。高価なおもちゃのかわりに、子どもが自分で折った変身ミニカーで思いきり遊べます。ミニカー折り紙の上級者も夢中になる、さまざまな変身作品を収録しています。", "zh": "迷你车折纸系列第四部，这一次迷你车会变身成机器人。不用买昂贵的玩具，孩子就能用自己折的变形迷你车尽情玩耍。书中收录了连迷你车折纸高手都会爱上的各种变形作品。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "cooking", "date": "2025.02", "title": {"ko": "레시피 읽어주는 여자의 간단 요리 레시피", "en": "Easy Recipes from the Recipe-Reading Woman", "ja": "レシピを読む女の かんたん料理レシピ", "zh": "读食谱的女人的简单料理"}, "author": {"ko": "레시피 읽어주는 여자", "en": "The Recipe-Reading Woman"}, "isbn": "9791167640819", "pages": 288, "price": 21000, "desc": {"ko": "유튜브 구독자 100만 명, 누적 조회수 10억 뷰를 기록한 인기 요리 크리에이터 ‘레시피 읽어주는 여자’의 첫 번째 요리책입니다. 요리를 처음 하는 사람도 쉽게 따라 할 수 있도록 친절하게 풀어 썼습니다. 책에서만 볼 수 있는 미공개 레시피도 함께 담았습니다.", "en": "The first cookbook from The Recipe-Reading Woman, a popular cooking creator with one million YouTube subscribers and over a billion views. It is written in a friendly, easy-to-follow way so that even first-time cooks can make every dish. It also includes exclusive recipes that appear only in the book.", "ja": "YouTube登録者100万人、累計再生回数10億回を記録した人気料理クリエイター「レシピを読む女」の初めての料理本です。料理がはじめての人でもかんたんにまねできるよう、ていねいにわかりやすく書きました。本でしか見られない未公開レシピも収録しています。", "zh": "YouTube订阅数100万、累计播放量突破10亿的人气美食博主“读食谱的女人”的第一本食谱书。内容亲切易懂，厨房新手也能轻松跟着做。书中还收录了仅在本书公开的独家食谱。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "cooking", "date": "2024.09", "title": {"ko": "한의사 엄마의 완밥 이유식 보감", "en": "A Korean Medicine Doctor Mom's Guide to Baby Food", "ja": "韓医師ママの完食離乳食宝鑑", "zh": "中医妈妈的光盘辅食宝典"}, "author": {"ko": "권민진", "en": "Kwon Minjin"}, "isbn": "9791167640680", "pages": 472, "price": 26000, "desc": {"ko": "한의사인 저자가 한의학 지식을 바탕으로 아이의 건강까지 챙기는 이유식 202가지를 소개합니다. 태어나자마자 신생아 집중 치료실에 입원했던 아이를 튼튼하게 키우기 위해 연구한 레시피를 담았습니다. 쉽게 만들고 뚝딱 먹이는, 잘 알고 만들면 약이 되는 이유식 책입니다.", "en": "Drawing on her knowledge of traditional Korean medicine, the author—a Korean medicine doctor—presents 202 baby food recipes that also support a child's health. The recipes grew out of her efforts to raise a strong child after her baby spent time in neonatal intensive care right after birth. Easy to make and eagerly eaten, these are baby foods that nourish like medicine.", "ja": "韓医師である著者が、韓医学の知識をもとに子どもの健康まで考えた離乳食202品を紹介します。生まれてすぐ新生児集中治療室に入院したわが子を丈夫に育てるために研究したレシピをまとめました。かんたんに作れてぱくぱく食べてくれる、知って作れば薬になる離乳食の本です。", "zh": "身为韩医师的作者，以韩医学知识为基础，介绍202道兼顾孩子健康的辅食。这些食谱源于她为了把出生后即住进新生儿重症监护室的孩子养得健壮而进行的研究。做法简单、孩子爱吃——懂得原理做出来的辅食，就像一剂良药。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "cooking", "date": "2024.06", "title": {"ko": "꼬마셰프와 시작하는 첫 요리", "en": "First Cooking with the Little Chef", "ja": "ちびっこシェフとはじめる はじめての料理", "zh": "和小厨师一起开始的第一次下厨"}, "author": {"ko": "김주호 & 주호맘(이지혜)", "en": "Kim Juho & Juho's Mom (Lee Jihye)"}, "isbn": "9791167640673", "pages": 320, "price": 18500, "desc": {"ko": "인스타그램 팔로워 8만 명, 요리 영상 누적 조회수 7천만 회를 넘긴 꼬마 요리사와 엄마가 함께 만든 첫 요리책입니다. 직접 해 본 500회 이상의 요리 가운데 아이와 처음 요리를 시작하기 좋은 레시피를 골라 담았습니다. 아이와 부엌에서 함께하는 현실적인 조언으로 즐겁고 맛있는 요리 시간을 만들어 줍니다.", "en": "A first cookbook created by a little chef and his mom, whose cooking videos have drawn 80,000 Instagram followers and over 70 million views. From more than 500 dishes they have actually cooked, they selected the recipes best suited for starting to cook with children. With practical advice for working in the kitchen together, it makes cooking time fun and delicious.", "ja": "インスタグラムのフォロワー8万人、料理動画の累計再生回数7,000万回を超えるちびっこシェフとママがいっしょに作った、はじめての料理本です。実際に作った500回以上の料理の中から、子どもと料理を始めるのにぴったりのレシピを選びました。キッチンでいっしょに過ごすための現実的なアドバイスで、楽しくおいしい料理の時間をつくります。", "zh": "由拥有8万Instagram粉丝、料理视频累计播放量超7,000万的小厨师和妈妈共同打造的第一本料理书。从实际做过的500多道菜中，精选最适合和孩子一起开始下厨的食谱。书中还有一起在厨房做饭的实用建议，让料理时光开心又美味。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "it", "date": "2026.08", "title": {"ko": "구글 AI 마케팅 바이블", "en": "The Google AI Marketing Bible", "ja": "Google AIマーケティング・バイブル", "zh": "谷歌AI营销圣经"}, "author": {"ko": "전진수", "en": "Jeon Jinsu"}, "isbn": "9791167641069", "pages": 340, "price": 22000, "desc": {"ko": "기획부터 데이터 분석, 자동화까지 마케팅 실무의 전 과정을 구글 AI로 해결하는 방법을 담은 책입니다. 제미나이, 노트북LM, 이미지·영상 생성 AI, GA4, 자동화 도구 활용법을 실무에서 검증된 프롬프트 210개와 함께 소개합니다. AI는 도구일 뿐, 성과를 만드는 마케팅의 기본을 함께 짚어 줍니다.", "en": "A guide to handling every stage of hands-on marketing—from planning to data analysis and automation—with Google's AI tools. It covers Gemini, NotebookLM, image and video generation AI, GA4 and automation tools, with 210 field-tested prompts. It also reminds readers that AI is only a tool, revisiting the marketing fundamentals that actually drive results.", "ja": "企画からデータ分析、自動化まで、マーケティング実務の全工程をGoogleのAIで進める方法をまとめた本です。Gemini、NotebookLM、画像・動画生成AI、GA4、自動化ツールの使い方を、実務で検証済みの210のプロンプトとともに紹介します。AIはあくまで道具であり、成果を生むマーケティングの基本もあわせて押さえます。", "zh": "本书介绍如何借助谷歌AI完成从策划、数据分析到自动化的营销全流程。书中结合210条经实战验证的提示词，讲解Gemini、NotebookLM、图像与视频生成AI、GA4及自动化工具的用法。同时提醒读者：AI只是工具，真正创造成果的仍是营销的基本功。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "it", "date": "2026.07", "title": {"ko": "코딩 몰라도 시작하는 바이브 코딩", "en": "Vibe Coding for Non-Coders", "ja": "コードを知らなくても始められるバイブコーディング", "zh": "不会编程也能上手的氛围编程"}, "author": {"ko": "박인찬", "en": "Park Inchan"}, "isbn": "9791167641038", "pages": 308, "price": 20000, "desc": {"ko": "코딩도 개발 경험도 없던 저자가 생성형 AI와 바이브 코딩으로 반복 업무를 줄이고 회사의 일하는 방식을 바꾼 경험을 담은 책입니다. 엑셀 작업, 자료 정리, 문서 작성, 파일 관리처럼 매일 반복되는 일을 자동화하는 방법을 알려 줍니다. 코딩을 몰라도 오늘 바로 시작할 수 있는 실전 안내서입니다.", "en": "The author, who had no coding or development experience, shares how he used generative AI and vibe coding to cut repetitive work and change the way his company works. The book shows how to automate everyday tasks such as Excel work, organizing data, writing documents and managing files. It is a practical guide anyone can start using today, no coding required.", "ja": "コーディングも開発経験もなかった著者が、生成AIとバイブコーディングでくり返しの業務を減らし、会社の働き方を変えた経験をまとめた本です。Excel作業、資料整理、文書作成、ファイル管理など、毎日くり返す仕事を自動化する方法を紹介します。コードを知らなくても今日から始められる実践ガイドです。", "zh": "毫无编程和开发经验的作者，借助生成式AI和氛围编程减少重复劳动、改变公司工作方式——本书记录了这段经历。书中介绍如何把Excel操作、资料整理、文档编写、文件管理等每天重复的工作自动化。这是一本不懂编程也能今天就上手的实战指南。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "hobby", "date": "2026.05", "title": {"ko": "한복 그리는 법", "en": "How to Draw Hanbok", "ja": "韓服の描き方", "zh": "韩服绘画技法"}, "author": {"ko": "글림자", "en": "Geulimja"}, "isbn": "9791167641007", "pages": 168, "price": 20000, "desc": {"ko": "아름다운 한복의 구조와 멋을 그림으로 배우는 친절한 드로잉 안내서입니다. 치마, 바지, 저고리, 포 같은 기본 구성부터 시대에 따라 변화해 온 모습까지 차근차근 알려 줍니다. 단순히 따라 그리는 데 그치지 않고 형태와 역사, 디테일까지 이해하며 표현할 수 있도록 돕습니다.", "en": "A friendly drawing guide to the structure and beauty of hanbok. It walks readers step by step through the basic garments—skirts, trousers, jeogori jackets and robes—and how they changed over time. Rather than simple copying, it helps artists understand form, history and detail so they can draw hanbok with confidence.", "ja": "美しい韓服の構造と魅力を、絵で学ぶ親切なドローイングガイドです。チマ（スカート）、パジ（ズボン）、チョゴリ、ポ（上着）などの基本から、時代とともに変わってきた姿まで順を追って解説します。ただまねて描くだけでなく、形や歴史、ディテールまで理解して表現できるように導きます。", "zh": "一本通过绘画学习韩服结构与美感的贴心指南。从裙、裤、短袄、长袍等基本构成，到随时代演变的样貌，循序渐进地讲解。不只是照着画，而是帮助读者理解造型、历史与细节，从而自如地表现韩服。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "hobby", "date": "2026.01", "title": {"ko": "진짜 쉽고 재밌게 그림 그리기!", "en": "Drawing Made Really Easy and Fun!", "ja": "ほんとうにかんたん！楽しいお絵かき", "zh": "真的超简单！开心学画画"}, "author": {"ko": "전은혜(랄라제이)", "en": "Jeon Eunhye (Lalla J)"}, "isbn": "9791167640932", "pages": 240, "price": 18000, "desc": {"ko": "“엄마, 이거 그려 주세요!” 아이의 부탁에 망설였던 부모를 위해 만든 그림책입니다. 동그라미, 세모, 네모만으로 시작하는 160개의 도안을 따라 하루 10분, 아이와 함께 웃으며 그림을 그릴 수 있습니다. 그림에 자신 없는 어른도 쉽게 따라 할 수 있습니다.", "en": "Made for parents who have hesitated when their child asked, “Mom, can you draw this for me?” With 160 designs that start from just circles, triangles and squares, families can laugh and draw together for ten minutes a day. Even adults with no confidence in drawing can follow along easily.", "ja": "「ママ、これかいて！」という子どものお願いにためらったことのある親のための本です。丸、三角、四角から始める160の図案をまねして、1日10分、子どもといっしょに笑いながら絵が描けます。絵に自信のない大人でもかんたんにまねできます。", "zh": "为那些面对孩子“妈妈，帮我画这个！”时犹豫过的父母而作。160个从圆形、三角形、方形开始的图案，每天10分钟，就能和孩子一起笑着画画。对画画没信心的大人也能轻松跟着画。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "adult", "date": "2026.10", "title": {"ko": "누가 K-POP을 소유하는가", "en": "Who Owns K-POP?", "ja": "K-POPはだれのものか", "zh": "K-POP归谁所有"}, "author": {"ko": "크리스 권", "en": "Chris Kwon"}, "isbn": "9791167641076", "pages": 296, "price": 20000, "desc": {"ko": "케이팝은 세계를 정복했습니다. 그렇다면 케이팝의 주인은 누구일까요? 세계적인 스타, 수백만 장의 앨범 판매, 글로벌 차트와 거대한 팬덤 뒤에서 그 성공이 누구의 것이며 결국 누구에게 남는지를 묻는 K-POP 산업 분석서입니다.", "en": "K-pop has conquered the world. But who actually owns it? Looking behind the global stars, million-selling albums, chart-topping songs and massive fandoms, this analysis of the K-pop industry asks whose success it really is and who is left holding it in the end.", "ja": "K-POPは世界を席巻しました。では、K-POPの持ち主はだれなのでしょうか。世界的なスター、数百万枚のアルバム売上、グローバルチャートと巨大なファンダムの裏側で、その成功はだれのもので、最後にだれの手に残るのかを問うK-POP産業の分析書です。", "zh": "K-POP已经征服了世界。那么，K-POP的主人究竟是谁？在世界级明星、数百万张专辑销量、全球榜单和庞大粉丝群的背后，这本K-POP产业分析书追问：这份成功属于谁，最终又留给了谁。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "cooking", "date": "2026.07", "title": {"ko": "오늘부터 제대로 배우는 베이킹 기초", "en": "Baking Basics, Done Right from Today", "ja": "今日からきちんと学ぶ お菓子づくりの基本", "zh": "从今天起好好学烘焙基础"}, "author": {"ko": "이새봄", "en": "Lee Saebom"}, "isbn": "9791167641045", "pages": 240, "price": 20000, "desc": {"ko": "맛있는 과자는 좋은 레시피보다 탄탄한 기초에서 시작됩니다. 제과를 처음 배우는 사람부터 기본기를 다시 다지고 싶은 사람까지, 제과의 원리와 기초를 체계적으로 익힐 수 있도록 구성한 베이킹 기초서입니다. 레시피를 따라 하는 데 그치지 않고 재료의 역할과 공정의 원리를 함께 이해하도록 돕습니다.", "en": "Great bakes start not with a great recipe but with solid fundamentals. This baking primer is designed to help everyone, from complete beginners to those wanting to refresh their skills, learn the principles and basics of pastry systematically. It goes beyond following recipes, helping readers understand the role of each ingredient and the reasons behind each step.", "ja": "おいしいお菓子は、よいレシピよりもしっかりした基礎から生まれます。製菓をはじめて学ぶ人から基本を見直したい人まで、製菓の原理と基礎を体系的に身につけられるように構成したお菓子づくりの入門書です。レシピをなぞるだけでなく、材料の役割と工程の理由まで理解できるように導きます。", "zh": "美味的点心，源于扎实的基础，而不只是好的配方。本书是一本烘焙基础书，适合从零开始学习的新手，也适合想重新打牢基本功的人，帮助读者系统掌握制作点心的原理与基础。它不止于照着配方做，还帮助读者理解每种材料的作用和每道工序背后的原理。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "hobby", "date": "2025.01", "title": {"ko": "일본 복식 문화와 역사", "en": "Japanese Costume: Culture and History", "ja": "日本の服飾文化と歴史", "zh": "日本服饰文化与历史"}, "author": {"ko": "글림자", "en": "Geulimja"}, "isbn": "9791167640796", "pages": 280, "price": 23000, "desc": {"ko": "고대 조몬·야요이 시대부터 아스카·나라, 헤이안, 막부 시대를 거쳐 현대까지, 일본 복식의 변화를 일러스트로 보여 주는 책입니다. 시대마다 달라진 옷차림과 그 배경이 된 문화와 역사를 함께 설명합니다. 『한복 이야기』 시리즈의 글림자 작가가 풍부한 그림으로 정리했습니다.", "en": "An illustrated history of Japanese clothing, from the ancient Jōmon and Yayoi periods through the Asuka, Nara, Heian and shogunate eras to the present day. It explains how dress changed in each period, together with the culture and history behind it. Created with rich illustrations by Geulimja, author of the Story of Hanbok series.", "ja": "古代の縄文・弥生時代から飛鳥・奈良、平安、幕府の時代をへて現代まで、日本の服飾の変化をイラストで見せる本です。時代ごとに変わった装いと、その背景にある文化と歴史をあわせて解説します。「韓服ものがたり」シリーズの著者グリムジャが、豊富なイラストでまとめました。", "zh": "从远古的绳文、弥生时代，历经飞鸟、奈良、平安、幕府时代直至现代，用插画呈现日本服饰的演变。书中同时讲解每个时代服装的变化及其背后的文化与历史。由《韩服的故事》系列作者Geulimja以丰富插画编绘而成。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "cooking", "date": "2022.10", "title": {"ko": "시니맘의 오늘도 완밥 유아식", "en": "Sinimom's Clean-Plate Toddler Meals", "ja": "シニママの今日も完食 幼児食", "zh": "Sinimom的光盘幼儿餐"}, "author": {"ko": "시니맘", "en": "Sinimom"}, "isbn": "9791167640253", "pages": 384, "price": 19500, "desc": {"ko": "10만 팔로워가 인정한 SNS 화제의 유아식, 시니맘의 완밥 보장 레시피를 한 권에 담았습니다. 기본 반찬부터 한 그릇 밥, 수프와 국, 특별한 날 메뉴까지 182개의 레시피를 소개합니다. 매 끼니 무엇을 먹일지 고민하는 부모에게 영양과 간편함을 모두 잡은 해답을 줍니다.", "en": "The social-media sensation trusted by 100,000 followers: Sinimom's “guaranteed clean plate” toddler recipes, gathered in one book. It offers 182 recipes, from everyday side dishes and one-bowl rice meals to soups and special-occasion menus. For parents wondering what to serve at every meal, it delivers answers that are both nutritious and easy.", "ja": "フォロワー10万人が認めたSNSで話題の幼児食、シニママの「完食保証」レシピを一冊にまとめました。基本のおかずから丼もの、スープや汁物、特別な日のメニューまで182のレシピを紹介します。毎食なにを食べさせようか悩む親に、栄養も手軽さもかなえる答えを届けます。", "zh": "社交媒体上拥有10万粉丝认证的热门幼儿餐——Sinimom的“保证光盘”食谱，全部收录于这一本书。从基础小菜、盖饭到汤羹，再到节日特别菜单，共收录182道食谱。为每餐都在发愁吃什么的父母，提供营养与便捷兼得的答案。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "hobby", "date": "2022.02", "title": {"ko": "하나씩 천천히, 디지털 드로잉", "en": "One by One, Slowly: Digital Drawing", "ja": "ひとつずつゆっくり、デジタルドローイング", "zh": "一笔一画慢慢来：数字绘画"}, "author": {"ko": "서은숙(달콩)", "en": "Seo Eunsuk (Dalkong)"}, "isbn": "9791167640086", "pages": 288, "price": 17000, "desc": {"ko": "따뜻한 그림으로 사랑받는 일러스트레이터 달콩 작가의 디지털 드로잉 책입니다. 아이패드뿐 아니라 갤럭시 탭과 스마트폰에서도 쓸 수 있는 앱, 오토데스크 스케치북으로 그림 그리는 방법을 알려 줍니다. 다양한 브러시를 활용해 하나씩 천천히 따라 그리며 힐링 취미를 즐길 수 있습니다.", "en": "A digital drawing book by Dalkong, an illustrator loved for her warm artwork. It teaches how to draw with Autodesk Sketchbook, an app that works not only on iPad but also on Galaxy Tab and smartphones. Following along one piece at a time with a variety of brushes, readers can enjoy drawing as a relaxing hobby.", "ja": "あたたかな絵で愛されるイラストレーター、ダルコンのデジタルドローイングの本です。iPadだけでなくGalaxy Tabやスマートフォンでも使えるアプリ「Autodesk Sketchbook」で絵を描く方法を紹介します。さまざまなブラシを使い、ひとつずつゆっくり描きながら、いやしの趣味を楽しめます。", "zh": "以温暖画风深受喜爱的插画师Dalkong的数字绘画书。书中教你使用Autodesk Sketchbook作画，这款应用不仅适用于iPad，也能在Galaxy Tab和智能手机上使用。运用各种笔刷一笔一画慢慢跟着画，享受治愈系的兴趣爱好。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "hobby", "date": "2018.09", "title": {"ko": "조선 이전 우리옷 한복 이야기", "en": "The Story of Hanbok: Before Joseon", "ja": "韓服ものがたり 朝鮮以前", "zh": "韩服的故事：朝鲜以前"}, "author": {"ko": "글림자", "en": "Geulimja"}, "isbn": "9788983799708", "pages": 128, "price": 14000, "desc": {"ko": "상고 시대부터 고려 후기(1400년대)까지 남녀의 한복을 한눈에 볼 수 있는 아트북입니다. 역사와 함께 다양하게 발전해 온 한복 문화를 시간의 흐름에 따라 소개합니다. 풍부한 한복 삽화와 상세한 설명으로 복식을 공부하는 사람과 한복을 그리는 사람 모두에게 좋은 자료가 됩니다.", "en": "An art book that presents men's and women's hanbok at a glance, from ancient times to the late Goryeo period (1400s). It traces how hanbok culture developed alongside history, in chronological order. Rich hanbok illustrations and detailed explanations make it a valuable reference for both costume students and artists who draw hanbok.", "ja": "古代から高麗後期（1400年代）までの男女の韓服をひと目で見られるアートブックです。歴史とともに多様に発展してきた韓服の文化を、時代の流れにそって紹介します。豊富な韓服のイラストとくわしい解説で、服飾を学ぶ人にも韓服を描く人にも役立つ資料になります。", "zh": "一本可以一览从上古时代到高丽后期（15世纪）男女韩服的艺术书。按时间顺序介绍随历史不断发展的韩服文化。丰富的韩服插画和详细解说，既适合学习服饰的人，也适合绘制韩服的创作者参考。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "hobby", "date": "2018.01", "title": {"ko": "조선시대 우리옷 한복 이야기", "en": "The Story of Hanbok: The Joseon Dynasty", "ja": "韓服ものがたり 朝鮮時代", "zh": "韩服的故事：朝鲜时代"}, "author": {"ko": "글림자", "en": "Geulimja"}, "isbn": "9788983799548", "pages": 168, "price": 17000, "desc": {"ko": "조선시대 전기부터 후기(1400~1800년대)까지 남녀의 한복을 한눈에 볼 수 있는 아트북입니다. 우리의 미의식이자 생활의 일부였던 한복 문화를 파트별 풍부한 삽화와 상세한 설명으로 소개합니다. 한복을 이야기하듯 풀어내 누구나 편하게 한복을 알아 가고 공부할 수 있습니다.", "en": "An art book that presents men's and women's hanbok at a glance, from the early to late Joseon Dynasty (1400s–1800s). It introduces hanbok—an expression of Korean aesthetics and a part of daily life—through rich illustrations and detailed explanations in each section. Told like a story, it lets anyone learn about and study hanbok with ease.", "ja": "朝鮮時代前期から後期（1400〜1800年代）までの男女の韓服をひと目で見られるアートブックです。韓国の美意識であり暮らしの一部だった韓服の文化を、パートごとの豊富なイラストとくわしい解説で紹介します。物語るように語られるので、だれでも気軽に韓服を知り、学ぶことができます。", "zh": "一本可以一览朝鲜时代前期到后期（15—19世纪）男女韩服的艺术书。韩服既是韩国人的审美，也是生活的一部分，书中按章节以丰富插画和详细解说加以介绍。以讲故事的方式展开，让任何人都能轻松了解和学习韩服。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2026.10", "title": {"ko": "합체! 진화! 하이퍼 메카 종이접기", "en": "Combine! Evolve! Hyper Mecha Origami", "ja": "合体！進化！ハイパーメカ折り紙", "zh": "合体！进化！超级机甲折纸"}, "author": {"ko": "이동준", "en": "Lee Dongjun"}, "isbn": "9791167641083", "pages": 278, "price": 17000, "desc": {"ko": "하나하나 접은 전투기를 서로 합체하고 변형해, 점점 더 크고 강력한 우주 전함으로 완성하는 메카 종이접기 책입니다. 작품 하나를 접고 끝나는 것이 아니라, 내가 만든 작품이 또 다른 작품의 일부가 됩니다. 접을수록 커지는 스케일과 합체의 재미를 함께 느낄 수 있습니다.", "en": "A mecha origami book in which individually folded fighter jets combine and transform into ever bigger, more powerful space battleships. Each model is not the end but becomes part of the next one. Readers enjoy both the thrill of combining and the growing scale of their creations.", "ja": "一機ずつ折った戦闘機を合体・変形させ、どんどん大きく強力な宇宙戦艦に仕上げていくメカ折り紙の本です。作品を一つ折って終わりではなく、自分で折った作品が次の作品の一部になります。折るほど大きくなるスケールと合体の楽しさを味わえます。", "zh": "这是一本机甲折纸书：把一架架折好的战斗机合体、变形，最终组成越来越大、越来越强的宇宙战舰。折完一件作品并不是结束，它还会成为下一件作品的一部分。读者可以同时体验合体的乐趣和不断变大的规模感。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2026.08", "title": {"ko": "페이퍼 스피닝탑", "en": "Paper Spinning Tops", "ja": "ペーパー・スピニングトップ", "zh": "纸陀螺"}, "author": {"ko": "박서진", "en": "Park Seojin"}, "isbn": "9791167641052", "pages": 216, "price": 15000, "desc": {"ko": "종이 한 장을 접어 개성 넘치는 팽이를 만들고, 완성한 팽이를 신나게 돌리며 즐기는 종이접기 책입니다. 모양과 색감이 저마다 다른 20가지 팽이를 LV1부터 LV3까지 난이도별로 담았습니다. 처음 종이접기를 시작하는 어린이도 쉽게 따라 할 수 있고, 내가 만든 팽이가 힘차게 돌아가는 순간의 성취감까지 느낄 수 있습니다.", "en": "An origami book for folding unique spinning tops from a single sheet of paper and then spinning them for real. It features 20 tops, each with its own shape and colors, arranged by difficulty from Level 1 to Level 3. Even beginners can follow along and feel the thrill of watching a top they made spin with power.", "ja": "紙一枚から個性あふれるコマを折り、完成したコマを思いきり回して遊べる折り紙の本です。形も色もそれぞれちがう20種類のコマを、LV1からLV3まで難易度別に収録しています。折り紙がはじめての子どもでも無理なく挑戦でき、自分のコマが勢いよく回る瞬間の達成感を味わえます。", "zh": "用一张纸折出个性十足的陀螺，再尽情转起来玩的折纸书。书中收录20款形状、配色各不相同的陀螺，按LV1到LV3分级。初学折纸的孩子也能轻松上手，体验自己折的陀螺飞快旋转时的成就感。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2025.03", "title": {"ko": "페이퍼빌드 5단 진화 자이언트로봇 종이접기", "en": "PaperBuild: 5-Stage Evolving Giant Robot Origami", "ja": "ペーパービルド 5段進化ジャイアントロボット折り紙", "zh": "纸积木 五段进化巨型机器人折纸"}, "author": {"ko": "장준호", "en": "Jang Junho"}, "isbn": "9791167640833", "pages": 328, "price": 17500, "desc": {"ko": "구독자 6만 명, 누적 조회수 3천만 회를 넘긴 종이접기 유튜버의 페이퍼빌드 시리즈 다섯 번째 책입니다. 학접기 블록을 조립해 단계마다 점점 더 커지고 화려해지는 거대 로봇을 완성합니다. 1단계부터 차근차근 접어 나만의 로봇을 만들어 전시할 수 있습니다.", "en": "The fifth book in the PaperBuild series by an origami YouTuber with 60,000 subscribers and over 30 million views. Readers assemble crane-fold blocks into a giant robot that grows bigger and more dazzling at every stage. Folding step by step from stage 1, they build a robot of their own to display.", "ja": "チャンネル登録者6万人、累計再生回数3,000万回を超える折り紙YouTuberによる「ペーパービルド」シリーズ第5弾です。鶴折りブロックを組み立て、段階ごとに大きく華やかになっていく巨大ロボットを完成させます。1段階目から順に折り進め、自分だけのロボットを作って飾ることができます。", "zh": "由订阅数6万、累计播放量突破3,000万的折纸博主创作的“纸积木”系列第五本。用纸鹤积木拼装，每进化一阶，巨型机器人就更大更炫。从第一阶段开始一步步折，就能完成属于自己的机器人并展示出来。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2024.01", "title": {"ko": "페이퍼빌드 배틀게임 종이접기 2 에볼루션", "en": "PaperBuild Battle Game Origami 2: Evolution", "ja": "ペーパービルド バトルゲーム折り紙2 エボリューション", "zh": "纸积木 对战游戏折纸2 进化篇"}, "author": {"ko": "장준호", "en": "Jang Junho"}, "isbn": "9791167640635", "pages": 352, "price": 17500, "desc": {"ko": "페이퍼빌드 시리즈의 네 번째 책으로, 더 정교하고 화려해진 배틀 무기들을 만날 수 있습니다. 지상·해상·공중 무기를 학접기 블록으로 접고 조립해, 친구와 함께 배틀게임을 즐길 수 있습니다. 외관과 디자인이 한층 멋있어진 작품으로 만들고 노는 재미를 모두 담았습니다.", "en": "The fourth PaperBuild book, featuring battle weapons that are more detailed and dazzling than ever. Readers fold and assemble land, sea and air weapons from crane-fold blocks and play battle games with friends. With upgraded looks and designs, it offers the fun of both building and playing.", "ja": "「ペーパービルド」シリーズ第4弾で、さらに精巧で華やかになったバトル武器が登場します。陸・海・空の武器を鶴折りブロックで折って組み立て、友だちとバトルゲームを楽しめます。見た目もデザインもグレードアップした作品で、作る楽しさと遊ぶ楽しさの両方を味わえます。", "zh": "“纸积木”系列第四本，带来更精致、更炫酷的对战武器。用纸鹤积木折出并拼装陆、海、空各类武器，和朋友一起玩对战游戏。外观与设计全面升级，既能享受制作的乐趣，也能尽情玩耍。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2022.10", "title": {"ko": "페이퍼빌드 스피드 레이싱카 종이접기", "en": "PaperBuild Speed Racing Car Origami", "ja": "ペーパービルド スピードレーシングカー折り紙", "zh": "纸积木 极速赛车折纸"}, "author": {"ko": "장준호", "en": "Jang Junho"}, "isbn": "9791167640246", "pages": 352, "price": 16000, "desc": {"ko": "썬더·터보·팬텀 세 팀, 총 8종의 레이싱카를 학접기 블록으로 만드는 페이퍼빌드 종이접기 책입니다. 팀별로 레이싱카를 접은 뒤 메가 합체까지 하면 더욱 멋진 작품이 완성됩니다. 블록을 자르고 붙이고 결합하는 과정에서 기존 미니카 종이접기와는 또 다른 입체감을 느낄 수 있습니다.", "en": "A PaperBuild origami book for making eight racing cars across three teams—Thunder, Turbo and Phantom—from crane-fold blocks. After folding each team's cars, readers can combine them into an even more impressive mega model. Cutting, gluing and joining the blocks gives a three-dimensional feel unlike ordinary paper car origami.", "ja": "サンダー・ターボ・ファントムの3チーム、全8種類のレーシングカーを鶴折りブロックで作る「ペーパービルド」折り紙の本です。チームごとにレーシングカーを折ったあと、メガ合体させればさらにかっこいい作品が完成します。ブロックを切って貼って組み合わせる工程で、従来の車の折り紙とはひと味ちがう立体感を楽しめます。", "zh": "用纸鹤积木制作雷霆、涡轮、幻影三支车队共8款赛车的“纸积木”折纸书。按车队折好赛车后，还能进行超级合体，组成更酷的作品。在裁剪、粘贴、拼接积木的过程中，体验与普通折纸小车截然不同的立体感。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2022.08", "title": {"ko": "진짜 같아 놀라운 공룡 종이접기 1", "en": "Amazingly Real Dinosaur Origami 1", "ja": "本物みたい！おどろきの恐竜折り紙1", "zh": "逼真到惊人的恐龙折纸1"}, "author": {"ko": "장용익", "en": "Jang Yongik"}, "isbn": "9791167640215", "pages": 264, "price": 13800, "desc": {"ko": "티라노사우루스, 스피노사우루스, 브라키오사우루스, 트리케라톱스 등 다양한 공룡을 종이접기로 만나는 책입니다. 큰 턱, 등의 볏, 긴 목처럼 공룡마다 가진 특징을 최대한 살렸습니다. 진짜 공룡 같은 느낌을 주는 디자인 패턴지를 함께 실어 완성하는 재미를 더했습니다.", "en": "Meet Tyrannosaurus, Spinosaurus, Brachiosaurus, Triceratops and many more dinosaurs through origami. Each model captures the dinosaur's signature features, from massive jaws to a back sail and a long neck. Printed pattern paper is included to make the finished dinosaurs look truly lifelike.", "ja": "ティラノサウルス、スピノサウルス、ブラキオサウルス、トリケラトプスなど、さまざまな恐竜を折り紙で作る本です。大きなあご、背中の帆、長い首など、恐竜ごとの特徴をできるかぎり生かしました。本物の恐竜のように見えるデザイン柄の用紙も収録し、完成させる楽しさを高めています。", "zh": "用折纸认识霸王龙、棘龙、腕龙、三角龙等各种恐龙。每件作品都尽量保留恐龙的特点，比如巨大的颌骨、背上的帆和长长的脖子。书中附有设计图案纸，让折好的恐龙更加逼真，完成时更有乐趣。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2021.11", "title": {"ko": "페이퍼빌드 3단 진화 가디언로봇 종이접기", "en": "PaperBuild: 3-Stage Evolving Guardian Robot Origami", "ja": "ペーパービルド 3段進化ガーディアンロボット折り紙", "zh": "纸积木 三段进化守护机器人折纸"}, "author": {"ko": "장준호", "en": "Jang Junho"}, "isbn": "9791167640055", "pages": 368, "price": 16000, "desc": {"ko": "지구를 지키는 가디언로봇 ‘킹 나이트 호크’와 ‘포스 세이버 발칸’을 학접기 블록으로 만드는 페이퍼빌드 종이접기 책입니다. 블록을 자르고 붙이고 결합해, 3단계에 걸쳐 진화하는 로봇을 완성합니다. 페이퍼빌드 하면 가장 먼저 떠오르는 멋진 로봇을 직접 만들어 볼 수 있습니다.", "en": "A PaperBuild origami book for building two guardian robots that protect the Earth—King Knight Hawk and Force Saber Vulcan—from crane-fold blocks. By cutting, gluing and joining the blocks, readers complete robots that evolve across three stages. It lets children build the very robots that PaperBuild is best known for.", "ja": "地球を守るガーディアンロボット「キングナイトホーク」と「フォースセイバーバルカン」を鶴折りブロックで作る「ペーパービルド」折り紙の本です。ブロックを切って貼って組み合わせ、3段階で進化するロボットを完成させます。ペーパービルドといえば真っ先に思い浮かぶ、かっこいいロボットを自分の手で作れます。", "zh": "用纸鹤积木制作守护地球的机器人“国王夜鹰”和“原力军刀火神”的“纸积木”折纸书。通过裁剪、粘贴、拼接积木，完成分三阶段进化的机器人。孩子可以亲手做出最能代表“纸积木”的酷炫机器人。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2020.11", "title": {"ko": "페이퍼빌드 배틀게임 종이접기", "en": "PaperBuild Battle Game Origami", "ja": "ペーパービルド バトルゲーム折り紙", "zh": "纸积木 对战游戏折纸"}, "author": {"ko": "장준호", "en": "Jang Junho"}, "isbn": "9788983795755", "pages": 312, "price": 14800, "desc": {"ko": "작은 학접기 블록을 접고, 자르고, 조립하는 과정을 반복해 종이로 접었다고 믿기 어려울 만큼 크고 멋진 작품을 만드는 페이퍼빌드 종이접기 책입니다. 전투기와 탱크부터 거대 로봇까지 다양한 배틀 작품을 완성할 수 있습니다. 완성한 작품으로 친구와 배틀게임을 하며 놀 수 있습니다.", "en": "A PaperBuild origami book in which folding, cutting and assembling small crane-fold blocks again and again produces models so big and impressive it is hard to believe they are paper. Readers can build battle pieces from fighter jets and tanks to giant robots. The finished models double as pieces for battle games with friends.", "ja": "小さな鶴折りブロックを折って、切って、組み立てる工程をくり返し、紙で折ったとは思えないほど大きくかっこいい作品を作る「ペーパービルド」折り紙の本です。戦闘機や戦車から巨大ロボットまで、さまざまなバトル作品を完成させられます。完成した作品で友だちとバトルゲームをして遊べます。", "zh": "反复折叠、裁剪、拼装小小的纸鹤积木，就能做出让人难以相信是纸折的大型酷炫作品——这就是“纸积木”折纸书。从战斗机、坦克到巨型机器人，可以完成各种对战作品。做好的作品还能和朋友一起玩对战游戏。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2020.09", "title": {"ko": "신난다! 종이접기 곤충탐험 2", "en": "Let's Go! Origami Insect Adventure 2", "ja": "たのしい！折り紙こんちゅう探検2", "zh": "好开心！折纸昆虫探险2"}, "author": {"ko": "맹형규", "en": "Maeng Hyeonggyu"}, "isbn": "9788983795076", "pages": 324, "price": 14000, "desc": {"ko": "종이접기 달인과 함께 떠나는 곤충탐험 두 번째 이야기입니다. 이번에는 무당거미, 장수풍뎅이, 전갈, 사슴벌레 등 더 크고 화려한 갑충류를 만나 봅니다. 실제 곤충의 모습을 사실적으로 재현해, 접는 재미와 곤충을 관찰하는 재미를 함께 느낄 수 있습니다.", "en": "The second insect adventure with an origami master. This time readers meet bigger, more striking creatures such as the golden orb-weaver spider, rhinoceros beetle, scorpion and stag beetle. Each model faithfully recreates the real insect, combining the fun of folding with the fun of observing nature.", "ja": "折り紙の達人といっしょに出かけるこんちゅう探検の第2弾です。今回はジョロウグモ、カブトムシ、サソリ、クワガタなど、より大きく華やかな甲虫たちに出会います。本物のこんちゅうの姿をリアルに再現し、折る楽しさと観察する楽しさを同時に味わえます。", "zh": "和折纸达人一起出发的昆虫探险第二部。这一次，我们将认识络新妇蜘蛛、独角仙、蝎子、锹形虫等更大、更华丽的甲虫。作品逼真再现真实昆虫的样子，让孩子同时享受折纸和观察昆虫的乐趣。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2019.11", "title": {"ko": "신난다! 종이접기 곤충탐험 1", "en": "Let's Go! Origami Insect Adventure 1", "ja": "たのしい！折り紙こんちゅう探検1", "zh": "好开心！折纸昆虫探险1"}, "author": {"ko": "맹형규", "en": "Maeng Hyeonggyu"}, "isbn": "9788983791153", "pages": 248, "price": 12000, "desc": {"ko": "종이접기 달인과 함께 풀과 들판에 사는 곤충들을 만나러 떠나는 곤충탐험 첫 번째 이야기입니다. 실제 곤충의 생김새를 사실적으로 재현한 작품들을 한 단계씩 따라 접을 수 있습니다. 접는 재미와 함께 곤충에 대한 관심과 관찰력도 자연스럽게 키워 줍니다.", "en": "The first insect adventure with an origami master, setting off to meet the insects that live in grass and fields. Readers fold, step by step, models that faithfully recreate how real insects look. Along with the fun of folding, it naturally builds children's interest in insects and their powers of observation.", "ja": "折り紙の達人といっしょに、草むらや野原にすむこんちゅうたちに会いに出かける探検の第1弾です。本物のこんちゅうの姿をリアルに再現した作品を、一段階ずつ折り進められます。折る楽しさとともに、こんちゅうへの興味と観察力も自然に育てます。", "zh": "和折纸达人一起去寻找生活在草丛和田野里的昆虫——昆虫探险第一部。书中作品逼真再现真实昆虫的样子，可以一步步跟着折。在享受折纸乐趣的同时，自然培养孩子对昆虫的兴趣和观察力。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2013.03", "title": {"ko": "이글스피릿! 파워 미니카 종이접기", "en": "Eagle Spirit! Power Mini Car Origami", "ja": "イーグルスピリット！パワーミニカー折り紙", "zh": "雄鹰之魂！动力迷你车折纸"}, "author": {"ko": "최광진", "en": "Choi Kwangjin"}, "isbn": "9788983797803", "pages": 300, "price": 14800, "desc": {"ko": "아빠와 함께 접는 우주 자동차 시리즈로, 3단 합체가 가능한 미니카 종이접기 책입니다. 아이들이 좋아하는 자동차에 종이접기를 접목해 더 흥미롭게 즐길 수 있습니다. 집중력과 창의력을 높이고 소근육 발달에도 도움을 줍니다.", "en": "From the Space Cars to Fold with Dad series, this mini car origami book features cars that combine in three stages. By bringing origami together with the cars children love, it makes folding even more exciting. It also helps improve concentration and creativity and develops fine motor skills.", "ja": "「パパといっしょに折る宇宙カー」シリーズの一冊で、3段合体ができるミニカー折り紙の本です。子どもが大好きな車と折り紙を組み合わせ、もっと楽しく遊べるようにしました。集中力と創造力を高め、手先の発達にも役立ちます。", "zh": "“和爸爸一起折的宇宙汽车”系列之一，是一本可以三段合体的迷你车折纸书。把孩子喜爱的汽车与折纸结合，玩起来更有趣。同时有助于提升专注力与创造力，锻炼小肌肉发育。"}, "rights": []},
+{"brand": "hyejiwon", "cat": "origami", "date": "2011.12", "title": {"ko": "스피드스피릿! 미니카 종이접기", "en": "Speed Spirit! Mini Car Origami", "ja": "スピードスピリット！ミニカー折り紙", "zh": "速度之魂！迷你车折纸"}, "author": {"ko": "최광진", "en": "Choi Kwangjin"}, "isbn": "9788983797063", "pages": 256, "price": 12000, "desc": {"ko": "아이들 사이에서 큰 인기를 끄는 자동차 종이접기, 미니카 종이접기를 본격적으로 소개한 첫 책입니다. 미술학원을 운영하며 많은 아이들을 만나 온 저자가 오랜 연구 끝에 다양한 미니카를 개발했습니다. 직접 디자인한 도안지로 접으면 완성도 높은 멋진 우주 자동차가 됩니다.", "en": "The first book to fully introduce mini car origami, the paper car folding hugely popular among children. The author, who has met countless children while running an art academy, developed a wide variety of mini cars through years of research. Folded with the specially designed pattern sheets, each one becomes a polished, cool space car.", "ja": "子どもたちの間で大人気の車の折り紙「ミニカー折り紙」を本格的に紹介した最初の本です。美術教室を営み、多くの子どもたちと出会ってきた著者が、長年の研究の末にさまざまなミニカーを開発しました。専用にデザインした用紙で折ると、完成度の高いかっこいい宇宙カーになります。", "zh": "第一本全面介绍迷你车折纸的书——这种汽车折纸在孩子们中间非常流行。经营美术学院、接触过众多孩子的作者，经过长期研究开发出多种迷你车。用专门设计的图案纸来折，就能做出精致又帅气的宇宙汽车。"}, "rights": []},
+{brand:"dajeongdagam",no:33,date:"2026.08",title:{ko:"코끼리가 말했어요",en:"The Elephant Said",ja:"ゾウが言いました",zh:"大象说"},author:{ko:"다비드 칼리 글 · 이만경 그림",en:"Davide Calì (text) · Lee Mankyung (illus.)"},isbn:"9791193140321",pages:40,price:17000,
+ desc:{"ko": "어느 날, 동물들이 한자리에 모여 인간을 재판하기로 했어요. 재판관은 고릴라, 배심원석에도 동물들이 앉았지요. 그리고 마침내 코끼리가 입을 열어요. 동물의 눈으로 인간과 자연의 관계를 돌아보게 하는 그림책입니다.", "en": "One day, the animals gather to put humans on trial. A gorilla presides as judge, and animals fill the jury box. And at last, the elephant begins to speak. A picture book that invites readers to look at the relationship between people and nature through animals' eyes.", "ja": "ある日、動物たちが集まって人間を裁くことにしました。裁判官はゴリラ、陪審員席にも動物たちが並びます。そしてついに、ゾウが口を開きます。動物の目を通して、人間と自然の関係を見つめ直す絵本です。", "zh": "有一天，动物们聚在一起，决定审判人类。法官是大猩猩，陪审席上也坐满了动物。终于，大象开口了。这本绘本让读者透过动物的眼睛，重新审视人与自然的关系。"},rights:[]},
+{brand:"dajeongdagam",no:32,date:"2026.07",title:{ko:"모네야 이번엔 뭘 그리는 거야?",en:"Monet, What Are You Painting This Time?",ja:"モネ、こんどは何をかいてるの？",zh:"莫奈，这次你在画什么？"},author:{ko:"고마운",en:"Gomawoon"},isbn:"9791193140314",pages:48,price:16800,
+ desc:{"ko": "들소 모네에게 그림 그리기는 세상에서 가장 멋진 놀이예요. 예쁜 조약돌을 모으고, 하루 종일 그림을 그리지요. 하지만 마을 들소들은 “그림이 뭐가 쓸모 있어?”라며 고개를 갸웃해요. 쓸모없어 보이던 상상이 결국 모두를 구하는 힘이 되는 이야기입니다.", "en": "For Monet the bison, painting is the most wonderful game in the world. He collects pretty pebbles and paints all day long. But the other bison in the village shake their heads: “What good is painting?” A story in which imagination that once seemed useless becomes the power that saves everyone.", "ja": "バイソンのモネにとって、絵をかくことは世界でいちばんすてきな遊び。きれいな小石を集めては、一日じゅう絵をかいています。でも村のバイソンたちは「絵なんて何の役に立つの？」と首をかしげます。役に立たないように見えた想像力が、みんなを救う力になるお話です。", "zh": "对野牛莫奈来说，画画是世界上最棒的游戏。他收集漂亮的小石子，整天画个不停。可村里的野牛们却摇摇头：“画画有什么用？”这是一个看似无用的想象最终拯救了大家的故事。"},rights:[]},
+{brand:"dajeongdagam",no:31,date:"2026.04",title:{ko:"사랑은 손끝이 닿아가는 것",en:"Love Is Fingertips Reaching Out",ja:"愛は指先がふれていくこと",zh:"爱是指尖慢慢靠近"},author:{ko:"나승현",en:"Na Seunghyun"},isbn:"9791193140307",pages:48,price:16000,
+ desc:{"ko": "한 사람과 반려견이 함께 보내는 평범한 하루하루를 따라가는 그림책이에요. 특별한 사건은 없지만, 함께 걷고 기다리고 곁에 머무는 작은 순간들이 차곡차곡 쌓여 가요. 그 시간 속에서 사랑이 어떻게 조용히 스며들고 자라나는지 섬세하게 보여 줍니다.", "en": "This picture book follows the ordinary days a person shares with their dog. Nothing dramatic happens; instead, small moments of walking together, waiting and staying close pile up one by one. Through them, it gently shows how love quietly seeps in and grows.", "ja": "ひとりの人と愛犬が過ごす、なにげない毎日をたどる絵本です。特別な出来事はなくても、いっしょに歩き、待ち、そばにいる小さな時間が少しずつ積み重なっていきます。その中で愛がどのように静かにしみこみ、育っていくのかを繊細に描きます。", "zh": "这本绘本记录了一个人和爱犬共度的平凡日常。没有什么特别的事件，只有一起散步、等待、相伴的小小瞬间慢慢累积。在这些时光里，细腻地展现爱如何悄然渗入、慢慢生长。"},rights:[]},
+{brand:"dajeongdagam",no:29,date:"2025.10",title:{ko:"나의 유령 고양이",en:"My Ghost Cat",ja:"わたしのゆうれいネコ",zh:"我的幽灵猫"},author:{ko:"정유빈",en:"Jeong Yubin"},isbn:"9791193140284",pages:56,price:16000,
+ desc:{"ko": "길 위에서 홀로 살아가던 고양이와, 그 고양이를 우연히 만난 아이의 이야기예요. 어느 날 아이는 풀숲에서 조금 특별한 고양이를 발견해요. 작고 여린 존재와 함께한 하루를 따뜻한 시선으로 그리며, 곁에 있는 생명을 바라보는 마음을 일깨워 줍니다.", "en": "This is the story of a cat living alone on the street and a child who meets it by chance. One day, the child spots a rather special cat in the tall grass. Told with warmth, this day spent with a small, fragile creature opens readers' eyes to the lives around them.", "ja": "道でひとり生きてきたネコと、そのネコに偶然出会った子どものお話です。ある日、子どもは草むらで少しふしぎなネコを見つけます。小さくかよわい存在と過ごした一日をあたたかなまなざしで描き、身近な命を見つめる心を呼びさまします。", "zh": "这是一只独自流浪街头的猫和偶然遇见它的孩子的故事。一天，孩子在草丛里发现了一只有点特别的猫。作者以温暖的目光描绘与这个弱小生命共度的一天，唤起孩子关注身边生命的心。"},rights:[]},
+{brand:"dajeongdagam",no:28,date:"2025.09",title:{ko:"안녕 바다야",en:"Hello, Sea",ja:"こんにちは、海",zh:"你好，大海"},author:{ko:"이영주",en:"Lee Youngju"},isbn:"9791193140277",pages:48,price:15000,
+ desc:{"ko": "처음 제주도를 찾은 은솔이는 바다에서 하고 싶은 일로 가득했어요. 투명 카약 타기, 모래성 만들기, 잠수함 타기까지! 하지만 갑작스러운 비바람에 계획이 모두 틀어지고 말아요. 실망한 은솔이 앞에 제주 바다의 환상적인 모험이 펼쳐집니다.", "en": "On her first trip to Jeju Island, Eunsol has so many things she wants to do at the sea: ride a clear kayak, build sandcastles, even take a submarine! But a sudden storm ruins every plan. Just as she feels let down, a fantastic adventure in the Jeju sea begins.", "ja": "はじめて済州島に来たウンソルは、海でやりたいことでいっぱい。とうめいカヤックに砂のお城づくり、潜水艦にも乗りたい！ところが突然の雨風で、計画はすべて台なしに。がっかりするウンソルの前に、済州の海のふしぎな冒険が広がります。", "zh": "第一次来到济州岛的恩松，在海边有好多想做的事：坐透明皮划艇、堆沙堡，还要坐潜水艇！可突如其来的风雨打乱了所有计划。就在她失望的时候，一场济州大海的奇幻冒险展开了。"},rights:[]},
+{brand:"dajeongdagam",no:26,date:"2025.05",title:{ko:"내 친구 바람",en:"My Friend the Wind",ja:"ともだちの風",zh:"我的朋友风"},author:{ko:"전금하",en:"Jeon Geumha"},isbn:"9791193140239",pages:48,price:15000,
+ desc:{"ko": "우리는 매일 바람과 함께 살아가요. 더운 날엔 시원하게 몸을 감싸 주고, 외로울 땐 슬며시 곁에 다가와 마음을 어루만져 주지요. “바람아, 나도 너처럼 자유로울 수 있을까?” 늘 곁에 있는 바람이 건네는 작은 위로와 조용한 응원을 담았습니다.", "en": "We live with the wind every day. It cools us on hot days and slips close to comfort us when we feel lonely. “Wind, could I ever be as free as you?” This book carries the small comfort and quiet encouragement of the wind that is always by our side.", "ja": "わたしたちは毎日、風といっしょに生きています。暑い日にはすずしく包み、さびしいときにはそっとそばに来て心をなでてくれます。「風さん、わたしもあなたみたいに自由になれるかな？」いつもそばにいる風がくれる、小さななぐさめと静かな応援を描きます。", "zh": "我们每天都和风生活在一起。炎热时，它温柔地包裹我们；孤单时，它悄悄来到身边抚慰我们的心。“风啊，我也能像你一样自由吗？”这本书写下了一直陪伴我们的风所带来的小小安慰与安静的鼓励。"},rights:[]},
+{brand:"dajeongdagam",no:25,date:"2025.05",title:{ko:"일눈이와 백눈이",en:"One-Eye and Hundred-Eyes",ja:"ひとつめちゃんとひゃくめちゃん",zh:"一只眼和百只眼"},author:{ko:"이만경",en:"Lee Mankyung"},isbn:"9791193140246",pages:48,price:15000,
+ desc:{"ko": "한 곳만 보이는 일눈이와 여러 곳이 보이는 백눈이는 매우 다르지만, 누구보다 가까운 사이예요. 서로 다르기에 더 궁금하고, 더 가까워지고 싶어지지요. 다름을 인정하는 순간 사랑이 시작된다는 것을 따뜻하게 들려주는 그림책입니다.", "en": "One-Eye sees only one place, while Hundred-Eyes sees many. They are very different, yet closer than anyone. Because they are different, they grow more curious about each other and want to be even closer. A warm picture book about how love begins the moment we accept our differences.", "ja": "一か所しか見えないひとつめちゃんと、たくさんの場所が見えるひゃくめちゃん。二人はまったくちがうけれど、だれよりも近い仲です。ちがうからこそもっと知りたくなり、もっと近づきたくなるのです。ちがいを認めた瞬間に愛が始まることを、あたたかく伝える絵本です。", "zh": "只能看一个地方的“一只眼”和能看很多地方的“百只眼”截然不同，却比谁都亲近。正因为不同，才更想了解对方、更想靠近彼此。这本绘本温暖地告诉孩子：接纳差异的那一刻，爱便开始了。"},rights:[]},
+{brand:"dajeongdagam",no:22,date:"2025.01",title:{ko:"오늘 널 보러 갈 거야",en:"I'm Coming to See You Today",ja:"きょう、きみに会いにいくよ",zh:"今天我要去看你"},author:{ko:"연우",en:"Yeonwoo"},isbn:"9791193140208",pages:48,price:15000,
+ desc:{"ko": "어두운 밤, 마음의 빛을 따라 소중한 존재를 찾아 떠나는 여정을 그린 그림책이에요. 고양이의 반짝이는 눈, 가로등의 따스한 빛, 깊은 밤의 고요가 길을 밝혀 줍니다. 그 길 위에서 주인공은 마음속 깊이 새겨진 소중한 기억과 다시 만나요.", "en": "On a dark night, a journey begins, guided by the light in one's heart, to find someone precious. A cat's shining eyes, the warm glow of streetlights and the stillness of deep night light the way. Along that path, the main character meets again the precious memories held deep inside.", "ja": "暗い夜、心の光をたよりに、大切な存在をさがしに出かける旅を描いた絵本です。ネコのきらめく目、街灯のあたたかな光、深い夜の静けさが道を照らします。その道の上で、主人公は心の奥に刻まれた大切な記憶と再び出会います。", "zh": "漆黑的夜里，循着心中的光，踏上寻找珍贵之人的旅程。猫咪闪亮的眼睛、路灯温暖的光、深夜的宁静照亮了前路。在这条路上，主人公与铭刻在心底的珍贵回忆重逢。"},rights:[]},
+{brand:"dajeongdagam",no:21,date:"2024.12",title:{ko:"온실 호텔",en:"Greenhouse Hotel",ja:"温室ホテル",zh:"温室旅馆"},author:{ko:"이지언",en:"Lee Jieon"},isbn:"9791193140154",pages:48,price:13000,
+ desc:{"ko": "“어서 오세요. 온실 호텔입니다.” 혼자서 이곳저곳을 떠돌던 강아지 몽실이는 깊은 숲속에서 우연히 온실 호텔을 발견해요. 이곳은 동물 가족들의 휴식처이자 따뜻한 안식처예요. 늘 혼자였던 몽실이가 다른 이들과 어울리며 마음을 여는 과정을 따뜻하게 그렸습니다.", "en": "“Welcome to the Greenhouse Hotel.” Mongsil, a puppy who has wandered from place to place alone, stumbles upon the Greenhouse Hotel deep in the forest. It is a resting place and warm refuge for animal families. A heartwarming story of how Mongsil, always alone, slowly opens up to others.", "ja": "「いらっしゃいませ。温室ホテルへようこそ。」ひとりであちこちさまよっていた子犬のモンシルは、森の奥で偶然、温室ホテルを見つけます。そこは動物の家族たちのいこいの場であり、あたたかな居場所。いつもひとりだったモンシルが、少しずつ心をひらいていく姿をあたたかく描きます。", "zh": "“欢迎光临温室旅馆。”独自四处流浪的小狗蒙实，在森林深处偶然发现了温室旅馆。这里是动物家庭的歇脚处，也是温暖的避风港。故事温暖地描绘了一直孤单的蒙实慢慢向他人敞开心扉的过程。"},rights:[]},
+{brand:"dajeongdagam",no:19,date:"2024.06",title:{ko:"민들레를 먹었어",en:"I Ate a Dandelion",ja:"タンポポをたべちゃった",zh:"我吃了蒲公英"},author:{ko:"이유민",en:"Lee Yumin"},isbn:"9791193140185",pages:48,price:14000,
+ desc:{"ko": "봄에 민들레 홀씨를 불어 본 적 있나요? 그런데 홀씨를 불다가 그만 먹어 버린다면 어떻게 될까요? 이 이야기는 바로 그 엉뚱한 상상에서 시작돼요. 아이다운 호기심과 상상력이 봄날처럼 피어나는 그림책입니다.", "en": "Have you ever blown dandelion seeds in spring? But what if, while blowing, you accidentally swallowed them? This story begins with exactly that silly thought. A picture book in which a child's curiosity and imagination bloom like a spring day.", "ja": "春にタンポポのわた毛をふいたことはありますか？でも、ふいているうちにうっかり食べてしまったら、どうなるでしょう？このお話は、そんなとっぴな想像から始まります。子どもらしい好奇心と想像力が春のように花ひらく絵本です。", "zh": "春天的时候，你吹过蒲公英吗？可如果吹着吹着，一不小心把种子吃下去了，会怎样呢？这个故事就从这样一个奇妙的想象开始。一本让孩子的好奇心与想象力像春天一样绽放的绘本。"},rights:[]},
+{brand:"dajeongdagam",no:15,date:"2024.02",title:{ko:"빨판 침대",en:"The Suction-Cup Bed",ja:"きゅうばんベッド",zh:"吸盘床"},author:{ko:"고마운",en:"Gomawoon"},isbn:"9791193140116",pages:48,price:14000,
+ desc:{"ko": "아빠는 맨날 잔다. 침대와 한 몸이다! 주말 아침, 아이들은 일찍 일어나지만 피곤한 아빠는 아무리 깨워도 일어나지 않아요. 아이들 눈에는 아빠가 침대에 빨판처럼 딱 붙어 버린 것만 같지요. 넘치는 상상력으로 그린 유쾌한 가족 이야기입니다.", "en": "Dad is always asleep. He and the bed are one! On weekend mornings the kids are up early, but tired Dad won't get up no matter how hard they try. To them, it looks as if he's stuck to the bed with suction cups. A funny family story bursting with imagination.", "ja": "パパはいつもねている。ベッドと一体化してる！週末の朝、子どもたちは早起きするのに、つかれたパパはどんなに起こしても起きません。子どもたちには、パパがきゅうばんでベッドにぴったりくっついているように見えるのです。想像力いっぱいの楽しい家族のお話です。", "zh": "爸爸总是在睡觉，和床合为一体了！周末早上，孩子们早早起床，可疲惫的爸爸怎么叫也不起来。在孩子们眼里，爸爸就像用吸盘牢牢粘在了床上。一个充满想象力的欢乐家庭故事。"},rights:[]},
+{brand:"dajeongdagam",no:13,date:"2023.12",title:{ko:"복을 빌린 나무꾼",en:"The Woodcutter Who Borrowed Fortune",ja:"福をかりたきこり",zh:"借福的樵夫"},author:{ko:"설린",en:"Seolin"},isbn:"9791193140086",pages:40,price:14000,
+ desc:{"ko": "“제가 이 복을 좀 빌릴 수 없겠습니까?” 옛날에 가난하지만 마음씨 착한 나무꾼이 살았어요. 나무꾼은 가난에서 벗어나려고 남들보다 두 배로 일했지만, 형편은 좀처럼 나아지지 않았지요. 아름다운 그림으로 다시 만나는 우리 옛이야기입니다.", "en": "“Might I borrow a little of this good fortune?” Long ago there lived a woodcutter who was poor but kind-hearted. He worked twice as hard as everyone else to escape poverty, yet his life never seemed to improve. A traditional Korean folktale brought to life again in beautiful illustrations.", "ja": "「この福を少しお借りできないでしょうか？」むかし、貧しくても心やさしいきこりがいました。きこりは貧しさからぬけ出そうと人の二倍働きましたが、暮らしはなかなかよくなりません。美しい絵でよみがえる韓国の昔話です。", "zh": "“我能借一点这份福气吗？”从前，有一个贫穷却心地善良的樵夫。为了摆脱贫困，他比别人加倍干活，日子却总不见好。以精美插画重新讲述的韩国传统民间故事。"},rights:[]},
+{brand:"dajeongdagam",no:12,date:"2023.11",title:{ko:"나는 불에서 태어났어",en:"I Was Born from Fire",ja:"わたしは火から生まれた",zh:"我从火中诞生"},author:{ko:"김소예",en:"Kim Soye"},isbn:"9791193140079",pages:40,price:13000,
+ desc:{"ko": "모든 걸 삼켜 버리는 밤의 어둠, 불이 타오른 뒤 남은 잿더미, 때와 얼룩으로 기억되는 검정. 하지만 검정은 선사시대 동굴 벽화에 쓰인 인류의 첫 색이자, 줄지어 가는 개미 떼의 색이기도 해요. 우리 곁의 검정을 새롭게 바라보게 하는 색깔 그림책입니다.", "en": "The darkness of night that swallows everything, the ashes left after a fire, the black of grime and stains. Yet black was also humanity's first color, used in prehistoric cave paintings, and the color of a marching line of ants. A picture book about color that helps us see the black around us in a new light.", "ja": "すべてをのみこむ夜のやみ、火が燃えたあとに残る灰、よごれやしみとして思い出される黒。でも黒は、先史時代の洞窟壁画に使われた人類はじめての色であり、列になって進むアリの色でもあります。身近な黒を新しい目で見つめさせてくれる色の絵本です。", "zh": "吞没一切的夜色、燃烧后留下的灰烬、被记作污渍斑痕的黑色。但黑色也是史前洞穴壁画里人类使用的第一种颜色，还是排队前进的蚂蚁的颜色。一本让我们重新认识身边黑色的色彩绘本。"},rights:[]},
+{brand:"dajeongdagam",no:11,date:"2023.09",title:{ko:"하얀 곰과 빨간 꽃",en:"The White Bear and the Red Flowers",ja:"しろいクマとあかい花",zh:"白熊和红花"},author:{ko:"이윤우",en:"Lee Yunwoo"},isbn:"9791193140055",pages:40,price:13000,
+ desc:{"ko": "여러분은 어떤 집을 짓고 싶나요? 하얀 곰은 빨간 꽃이 가득 핀 정원과, 그 정원이 잘 보이는 커다란 창문이 있는 집을 짓고 싶었어요. 하얀 곰은 꿈꾸던 집을 짓기 위해 한 걸음씩 나아가요. 꿈을 이루기 위해 도전하는 용기와 실천의 중요성을 알려 주는 그림책입니다.", "en": "What kind of house would you like to build? The white bear dreamed of a house with a garden full of red flowers and a big window looking out on it. Step by step, the bear works toward that dream home. A picture book about the courage to take on a challenge and the importance of acting on your dreams.", "ja": "あなたはどんな家をたてたいですか？しろいクマは、あかい花がいっぱいの庭と、その庭がよく見える大きな窓のある家をたてたいと思っていました。しろいクマは夢の家をめざして、一歩ずつ進んでいきます。夢をかなえるために挑戦する勇気と、行動することの大切さを伝える絵本です。", "zh": "你想建一座什么样的房子？白熊想要一座房子，有开满红花的花园，还有能望见花园的大窗户。为了建成梦想中的家，白熊一步一步向前走。一本告诉孩子为梦想勇敢挑战、付诸行动有多重要的绘本。"},rights:[]},
+{brand:"dajeongdagam",no:10,date:"2023.08",title:{ko:"훨훨훨",en:"Fly, Fly, Fly",ja:"はばたけ",zh:"飞呀飞"},author:{ko:"전금하",en:"Jeon Geumha"},isbn:"9791193140048",pages:52,price:15000,
+ desc:{"ko": "너는 어떤 새가 좋아? 크고 힘이 센 독수리, 멀리까지 날아가는 신천옹, 화려한 깃털의 공작새? 이 새들은 다 어디에서 왔을까요? 하나만 고르기 어려운 이 질문에서 출발해, 저마다 다른 매력을 지닌 새들을 만나 보는 그림책입니다.", "en": "Which bird do you like? The big, strong eagle, the albatross that flies so far, or the peacock with its dazzling feathers? And where did all these birds come from? Starting from a question that's hard to answer with just one choice, this picture book introduces birds, each with its own charm.", "ja": "きみはどの鳥がすき？大きくて力強いワシ、遠くまで飛んでいくアホウドリ、はなやかな羽のクジャク？この鳥たちは、みんなどこから来たのでしょう。ひとつだけ選ぶのがむずかしいこの問いから、それぞれにちがう魅力をもつ鳥たちに出会う絵本です。", "zh": "你喜欢哪种鸟？强壮的老鹰、飞得很远的信天翁，还是羽毛华丽的孔雀？这些鸟都是从哪里来的呢？从这个难以只选一个答案的问题出发，带孩子认识各具魅力的鸟儿。"},rights:[]},
+{brand:"dajeongdagam",no:8,date:"2023.07",title:{ko:"엉덩이야, 오늘은 뭐 입을까?",en:"Bottom, What Shall We Wear Today?",ja:"おしりさん、きょうはなにはく？",zh:"小屁股，今天穿什么？"},author:{ko:"김은이",en:"Kim Euni"},isbn:"9791193140000",pages:40,price:14000,
+ desc:{ko:"쉬하고 응가를 하고 나면 엄마는 엄청 잘했다고 칭찬해 줘요. 그런데 요즘 엄마는 자꾸 팬티를 입으라고 해요. 아직 기저귀가 입고 싶을 때도 있는데 말이에요. 기저귀에서 팬티로 넘어가는 아이의 마음을 귀엽게 담은 배변 습관 그림책입니다.",
+  en:"Whenever I pee or poop, Mom says I did a great job. But lately she keeps asking me to wear underpants, even though sometimes I still want my diaper. This toilet-training picture book captures, with charm and humor, how a child feels when moving from diapers to underpants.",
+  ja:"おしっこやうんちをすると、ママはすごくほめてくれます。でも最近、ママはパンツをはこうって何度も言うの。まだおむつがいいときもあるのに。おむつからパンツへ移るころの子どもの気持ちを、かわいらしく描いたトイレトレーニング絵本です。",
+  zh:"每次尿尿、拉便便之后，妈妈都会夸我做得真棒。可最近妈妈总让我穿内裤，可有时候我还是想穿纸尿裤呀。这本如厕训练绘本，可爱地描绘了孩子从纸尿裤过渡到内裤时的心情。"},rights:[]},
+{brand:"dajeongdagam",no:4,date:"2023.04",title:{ko:"나에게도 강아지가 있었어",en:"I Had a Puppy Too",ja:"わたしにも子犬がいたよ",zh:"我也曾有一只小狗"},author:{ko:"민소원",en:"Min Sowon"},isbn:"9791198185235",pages:48,price:14000,
+ desc:{ko:"나에겐 강아지가 있었어요. 우린 늘 모든 걸 함께했지요. 그런데 어느 날, 내 작고 소중한 친구가 저 멀리 떠나 버렸어요. 반려견을 잃은 아이가 슬픔을 견디고, 함께한 따뜻한 추억을 떠올리며 다시 일상으로 돌아가는 과정을 담았습니다.",
+  en:"I had a puppy. We always did everything together. But one day, my small, precious friend went far away. This book follows a child who loses a beloved dog, bears the sadness, and finds the way back to everyday life by remembering the warm memories they shared.",
+  ja:"わたしには子犬がいました。わたしたちはいつも、なんでもいっしょでした。でもある日、小さくて大切な友だちは遠くへ行ってしまいました。愛犬をなくした子どもが悲しみにたえ、いっしょに過ごしたあたたかな思い出を胸に、また日常へもどっていく姿を描きます。",
+  zh:"我曾经有一只小狗，我们总是形影不离。可是有一天，我那小小的、珍贵的朋友去了很远的地方。本书讲述失去爱犬的孩子承受悲伤，回想起一起度过的温暖时光，重新回到日常生活的过程。"},rights:[]},
+{brand:"dajeongdagam",no:3,date:"2023.04",title:{ko:"바다로 간 여우",en:"The Fox Who Went to Sea",ja:"海へいったキツネ",zh:"去大海的狐狸"},author:{ko:"연우",en:"Yeonwoo"},isbn:"9791198185228",pages:48,price:13000,
+ desc:{ko:"작은 섬에 살던 여우는 어느 날 숲에 큰불이 나 소중한 보금자리를 잃어요. 여우는 작은 뗏목 하나에 몸을 싣고 드넓은 바다로 떠나지요. 뜻밖의 상처와 위험 속에서도 용기를 잃지 않는 여우의 여정을 환상적인 그림으로 담았습니다. 『엄마 마중』의 김동성 작가가 추천한 그림책입니다.",
+  en:"A fox living on a small island loses its precious home when a great fire sweeps through the forest. Setting off on a tiny raft, the fox drifts out onto the vast sea. Its journey of courage through unexpected wounds and dangers is told in dreamlike illustrations. Recommended by Kim Dongseong, illustrator of Waiting for Mama.",
+  ja:"小さな島に住んでいたキツネは、ある日、森の大火事で大切なすみかを失います。キツネは小さないかだ一つで広い海へと旅立ちます。思いがけない傷や危険の中でも勇気を失わないキツネの旅を、幻想的な絵で描きます。『オンマ・マジュン』の画家キム・ドンソン氏推薦の絵本です。",
+  zh:"住在小岛上的狐狸，因为森林里的一场大火，一下子失去了珍贵的家园。它乘着一只小木筏，漂向辽阔的大海。面对意想不到的伤痛与危险，狐狸始终没有失去勇气。本书以梦幻的画面描绘这段旅程，并获《等妈妈》插画家金东成推荐。"},rights:[]},
+{"brand": "bookjangdan", "date": "2026.10", "title": {"ko": "알면 알수록 재미있는 클래식 배틀", "en": "Classical Battles: The More You Know, the More Fun", "ja": "知れば知るほどおもしろい クラシック・バトル", "zh": "越懂越有趣的古典音乐对决"}, "author": {"ko": "이채훈", "en": "Lee Chaehun"}, "isbn": "9791199316874", "pages": 200, "price": 16000, "desc": {"ko": "모차르트 VS 살리에리, 비발디 VS 바흐, 브람스 VS 드보르자크처럼 클래식 음악가들을 ‘배틀’ 형식으로 만나는 클래식 교양서입니다. 두 음악가, 두 작품, 두 이야기를 비교하며 어렵게 느껴지던 클래식을 쉽고 재미있게 이해할 수 있습니다. 어린이와 청소년은 물론, 클래식을 처음 접하는 어른에게도 좋은 입문서입니다.", "en": "A general introduction to classical music that pits composers against each other in “battles”: Mozart vs. Salieri, Vivaldi vs. Bach, Brahms vs. Dvořák and more. By comparing two composers, two works and two stories, it makes classical music easy and fun to understand. It is a great starting point for children and teens, and for adults new to classical music too.", "ja": "モーツァルト対サリエリ、ヴィヴァルディ対バッハ、ブラームス対ドヴォルザークのように、クラシックの音楽家たちを「バトル」形式で紹介する教養書です。ふたりの音楽家、ふたつの作品、ふたつの物語を比べながら、難しく感じていたクラシックをやさしく楽しく理解できます。子どもやティーンはもちろん、クラシックがはじめての大人にもぴったりの入門書です。", "zh": "以“对决”形式认识古典音乐家的通识读物：莫扎特VS萨列里、维瓦尔第VS巴赫、勃拉姆斯VS德沃夏克……通过比较两位音乐家、两部作品、两段故事，把看似艰深的古典音乐讲得轻松有趣。既适合儿童和青少年，也是初次接触古典音乐的成年人的好入门书。"}, "rights": []},
+{"brand": "bookjangdan", "date": "2025.10", "title": {"ko": "빠삭하게 아는, 나도 박사 : 바다와 해양 생물", "en": "I'm an Expert Too: The Sea and Marine Life", "ja": "よくわかる、わたしも博士：海と海の生き物", "zh": "我也是小博士：大海与海洋生物"}, "author": {"ko": "김유나 글 · 함수경 그림", "en": "Kim Yuna (text) · Ham Sugyeong (illus.)"}, "isbn": "9791199316812", "pages": 152, "price": 14000, "desc": {"ko": "바다 박사 참다랑어 투니와 초등학생 시언이가 함께 바다를 여행하며 해양 생물을 만나는 과학 모험 이야기입니다. 지금까지 발견된 바다 생물은 지구 생물종의 15%에 불과할 만큼 바다는 아직 미지의 세계예요. 바다에 사는 생물과 바다의 비밀, 그리고 바다를 지켜야 하는 이유를 이야기 속에서 자연스럽게 배웁니다.", "en": "A science adventure in which Tuny, a bluefin tuna who knows everything about the sea, travels the ocean with schoolkid Sieon to meet marine life. Only about 15% of the species discovered on Earth live in the sea, so the ocean remains largely unknown. Through the story, children naturally learn about sea creatures, the ocean's secrets and why we must protect it.", "ja": "海のことなら何でも知っているクロマグロのトゥニと小学生のシオンが、いっしょに海を旅して海の生き物に出会う科学冒険物語です。これまで見つかった海の生き物は地球の生物種の15％ほどにすぎず、海はまだ未知の世界です。海の生き物や海のひみつ、海を守らなければならない理由を、物語の中で自然に学べます。", "zh": "熟知大海一切的蓝鳍金枪鱼图尼，和小学生诗彦一起在海洋中旅行、认识海洋生物的科学冒险故事。迄今发现的海洋生物仅占地球已知物种的15%左右，大海仍是一个未知的世界。孩子们在故事中自然了解海洋生物、大海的秘密，以及为什么要保护大海。"}, "rights": []},
+{"brand": "bookjangdan", "date": "2024.07", "title": {"ko": "빠삭하게 아는, 나도 박사 : 별과 우주", "en": "I'm an Expert Too: Stars and Space", "ja": "よくわかる、わたしも博士：星と宇宙", "zh": "我也是小博士：星星与宇宙"}, "author": {"ko": "이광식 글 · 오이랑 그림", "en": "Lee Gwangsik (text) · Oirang (illus.)"}, "isbn": "9791198318299", "pages": 224, "price": 15000, "desc": {"ko": "별이 좋아 산속에 원두막 천문대를 짓고 사는 별 박사 할아버지 댁에 큰별·샛별 남매가 여름 방학을 보내러 옵니다. 우주의 나이, 태양과 달의 탄생, 별이 태어나고 사라지는 과정까지 남매와 함께 하나씩 알아 갑니다. 밤하늘을 올려다보며 별과 우주에 대한 호기심을 키워 주는 과학 이야기책입니다.", "en": "Siblings Keunbyeol and Saetbyeol spend their summer vacation with their grandfather, a star expert who loves stars so much he built a hut observatory in the mountains. Alongside them, readers discover the age of the universe, how the Sun and Moon were formed, and how stars are born and die. A science storybook that nurtures curiosity about stars and space as children gaze up at the night sky.", "ja": "星が大好きで山の中に小屋の天文台を建てて暮らす星博士のおじいさんの家に、クンビョルとセッビョルのきょうだいが夏休みを過ごしにやってきます。宇宙の年齢、太陽と月の誕生、星が生まれて消えていくしくみまで、きょうだいといっしょにひとつずつ知っていきます。夜空を見上げながら、星と宇宙への好奇心を育てる科学読み物です。", "zh": "大星和晓星兄妹来到星星博士爷爷家过暑假——爷爷太爱星星了，在山里搭了一座小木屋天文台。宇宙几岁了？太阳和月亮是怎么形成的？星星又是怎样诞生和消失的？读者跟着兄妹俩一一探索。这是一本让孩子仰望夜空、培养对星星和宇宙好奇心的科学故事书。"}, "rights": []},
+{"brand": "bookjangdan", "date": "2023.08", "title": {"ko": "진달래꽃 아래", "en": "Beneath the Azaleas", "ja": "ツツジの花の下", "zh": "杜鹃花下"}, "author": {"ko": "유승도 글 · 노다지 그림", "en": "Yu Seungdo (text) · Nodaji (illus.)"}, "isbn": "9791198318220", "pages": 104, "price": 10000, "desc": {"ko": "부모님의 밭이 또 파헤쳐졌다는 소식에, 준아는 동물들과 담판을 짓기 위해 멧돼지 ‘진달래꽃 아래’를 찾아갑니다. 멧돼지가 밭을 갈아 주고 사람은 그 대가로 농작물을 나누자는 계약을 제안하지요. 텃밭을 지키려는 소년과 동물들 사이에 피어나는 특별한 우정을 그린 동화입니다.", "en": "When Juna hears that his parents' field has been dug up yet again, he goes to see the wild boar called Beneath the Azaleas to strike a deal with the animals. He proposes a contract: the boars will till the field, and in return people will share their crops. A children's story about the special friendship that grows between a boy defending his family's garden and the animals.", "ja": "両親の畑がまた掘り返されたと聞いたジュナは、動物たちと話をつけるため、イノシシの「ツツジの花の下」をたずねます。イノシシが畑を耕し、そのかわりに人間が作物を分けるという契約を持ちかけるのです。畑を守ろうとする少年と動物たちのあいだに生まれる特別な友情を描いた童話です。", "zh": "听说爸妈的菜地又被拱了，俊雅去找名叫“杜鹃花下”的野猪，要和动物们谈判。他提出一个约定：野猪帮忙翻地，人类则分给它们农作物作为报酬。这是一部描写守护菜园的少年与动物们之间特殊友谊的童话。"}, "rights": []},
+{"brand": "bookjangdan", "date": "2023.07", "title": {"ko": "빠삭하게 아는, 나도 박사 : 공룡과 화석", "en": "I'm an Expert Too: Dinosaurs and Fossils", "ja": "よくわかる、わたしも博士：恐竜と化石", "zh": "我也是小博士：恐龙与化石"}, "author": {"ko": "임종덕", "en": "Lim Jongdeok"}, "isbn": "9791198318213", "pages": 184, "price": 14000, "desc": {"ko": "공룡을 좋아하는 단오와 수화 남매가 공룡 박물관에서 안내 로봇 디노를 만나 공룡 여행을 떠납니다. 공룡의 분류와 특징부터 우리나라에서 발견된 공룡과 척추동물의 흔적까지, 공룡과 화석에 대한 새로운 지식을 얻게 됩니다. 이야기를 따라가다 보면 누구나 ‘찐’ 공룡 박사가 될 수 있습니다.", "en": "Dinosaur-loving siblings Dano and Suhwa meet Dino, a guide robot at a dinosaur museum, and set off on a dinosaur journey. From how dinosaurs are classified and their features to traces of dinosaurs and vertebrates found in Korea, they gain new knowledge about dinosaurs and fossils. Following the story, any reader can become a true dinosaur expert.", "ja": "恐竜が大好きなダノとスファのきょうだいは、恐竜博物館で案内ロボットのディノに出会い、恐竜の旅に出かけます。恐竜の分類や特徴から、韓国で見つかった恐竜や脊椎動物の痕跡まで、恐竜と化石の新しい知識を手に入れます。物語を読み進めれば、だれでも本物の恐竜博士になれます。", "zh": "热爱恐龙的丹午和秀华兄妹，在恐龙博物馆遇到了导览机器人迪诺，一起踏上恐龙之旅。从恐龙的分类与特征，到在韩国发现的恐龙和脊椎动物的痕迹，他们收获了关于恐龙与化石的新知识。跟着故事读下去，人人都能成为真正的恐龙博士。"}, "rights": []},
+{"brand": "bookjangdan", "date": "2023.06", "title": {"ko": "교과서를 깨고 나온 수학", "en": "Math That Broke Out of the Textbook", "ja": "教科書をとびだした算数", "zh": "冲出课本的数学"}, "author": {"ko": "김용관", "en": "Kim Yonggwan"}, "isbn": "9791198318206", "pages": 224, "price": 14000, "desc": {"ko": "아인슈타인도 궁금해할 만한 특별한 수학 질문 35가지로 수학을 가지고 노는 책입니다. 틀에 갇혀 암기만 반복하는 수학 대신, 상상력을 발휘해 자유롭게 수학을 탐구하도록 이끕니다. 수학이 재미없던 아이도 스스로 생각하는 즐거움을 알게 됩니다.", "en": "A book for playing with math through 35 special questions that even Einstein would be curious about. Instead of rote, boxed-in math, it encourages children to use their imagination and explore math freely. Even children who found math boring discover the joy of thinking for themselves.", "ja": "アインシュタインも気になりそうな35の特別な算数の問いで、算数をおもちゃのように楽しむ本です。型にはまった暗記中心の算数ではなく、想像力を発揮して自由に算数を探究するよう導きます。算数がつまらなかった子も、自分で考える楽しさに気づけます。", "zh": "用35个连爱因斯坦都会好奇的特别数学问题，把数学变得好玩。它不让孩子困在死记硬背的框框里，而是引导他们发挥想象，自由探索数学。就连觉得数学无聊的孩子，也能体会到独立思考的乐趣。"}, "rights": []}
+];
+
+/* ===== 5) 표지 이미지 (국문 제목 → 파일) ===== */
+const COVERS={"교과서를 깨고 나온 수학": ["b00.jpg", 270, 400], "구글 AI 마케팅 바이블": ["b01.jpg", 308, 400], "꼬마셰프와 시작하는 첫 요리": ["b02.jpg", 293, 400], "나는 불에서 태어났어": ["b03.jpg", 320, 250], "나에게도 강아지가 있었어": ["b04.jpg", 320, 384], "나의 유령 고양이": ["b05.jpg", 320, 285], "내 친구 바람": ["b06.jpg", 314, 400], "누가 K-POP을 소유하는가": ["b07.jpg", 282, 400], "레시피 읽어주는 여자의 간단 요리 레시피": ["b08.jpg", 320, 391], "모네야 이번엔 뭘 그리는 거야?": ["b09.jpg", 320, 390], "미니카 리턴즈 종이접기": ["b10.jpg", 320, 309], "민들레를 먹었어": ["b11.jpg", 320, 317], "바다로 간 여우": ["b12.jpg", 320, 289], "복을 빌린 나무꾼": ["b13.jpg", 320, 400], "빠삭하게 아는, 나도 박사 : 공룡과 화석": ["b14.jpg", 270, 400], "빠삭하게 아는, 나도 박사 : 바다와 해양 생물": ["b15.jpg", 270, 400], "빠삭하게 아는, 나도 박사 : 별과 우주": ["b16.jpg", 271, 400], "빨판 침대": ["b17.jpg", 320, 387], "사랑은 손끝이 닿아가는 것": ["b18.jpg", 320, 345], "스피드스피릿! 미니카 종이접기": ["b19.jpg", 320, 300], "시니맘의 오늘도 완밥 유아식": ["b20.jpg", 307, 400], "신난다! 종이접기 곤충탐험 1": ["b21.jpg", 320, 301], "신난다! 종이접기 곤충탐험 2": ["b22.jpg", 320, 301], "안녕 바다야": ["b23.jpg", 320, 276], "알면 알수록 재미있는 클래식 배틀": ["b24.jpg", 271, 400], "엉덩이야, 오늘은 뭐 입을까?": ["b25.jpg", 293, 400], "오늘 널 보러 갈 거야": ["b26.jpg", 320, 378], "오늘부터 제대로 배우는 베이킹 기초": ["b27.jpg", 296, 400], "온실 호텔": ["b28.jpg", 320, 269], "이글스피릿! 슈퍼 미니카 종이접기": ["b29.jpg", 320, 303], "이글스피릿! 파워 미니카 종이접기": ["b30.jpg", 320, 301], "일눈이와 백눈이": ["b31.jpg", 320, 395], "일본 복식 문화와 역사": ["b32.jpg", 290, 400], "조선 이전 우리옷 한복 이야기": ["b33.jpg", 292, 400], "조선시대 우리옷 한복 이야기": ["b34.jpg", 293, 400], "진달래꽃 아래": ["b35.jpg", 282, 400], "진짜 같아 놀라운 공룡 종이접기 1": ["b36.jpg", 320, 301], "진짜 쉽고 재밌게 그림 그리기!": ["b37.jpg", 320, 397], "코끼리가 말했어요": ["b38.jpg", 320, 388], "코딩 몰라도 시작하는 바이브 코딩": ["b39.jpg", 297, 400], "트랜스미니카 로봇 종이접기": ["b40.jpg", 320, 301], "페이퍼 스피닝탑": ["b41.jpg", 320, 287], "페이퍼빌드 3단 진화 가디언로봇 종이접기": ["b42.jpg", 320, 301], "페이퍼빌드 5단 진화 자이언트로봇 종이접기": ["b43.jpg", 320, 301], "페이퍼빌드 배틀게임 종이접기": ["b44.jpg", 320, 301], "페이퍼빌드 배틀게임 종이접기 2 에볼루션": ["b45.jpg", 320, 301], "페이퍼빌드 스피드 레이싱카 종이접기": ["b46.jpg", 320, 301], "하나씩 천천히, 디지털 드로잉": ["b47.jpg", 313, 400], "하얀 곰과 빨간 꽃": ["b48.jpg", 320, 348], "한복 그리는 법": ["b49.jpg", 292, 400], "한의사 엄마의 완밥 이유식 보감": ["b50.jpg", 293, 400], "합체! 진화! 하이퍼 메카 종이접기": ["b51.jpg", 320, 287], "훨훨훨": ["b52.jpg", 320, 317], "조선 이후 우리옷 한복이야기": ["b53.jpg", 293, 400], "일러스트로 보는 유럽 복식 문화와 역사 1": ["b54.jpg", 293, 400], "일러스트로 보는 유럽 복식 문화와 역사 2": ["b55.jpg", 293, 400], "일러스트로 보는 중국 복식 문화와 역사 1": ["b56.jpg", 292, 400]};
+
+/* ===== 화면 그리기 ===== */
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=id=>document.getElementById(id);
+let lang="ko",brand="hyejiwon",cat="all",page=1;const PER=10;
+const MAIL="phyebella90@gmail.com";let sel=[],rtype=0;
+try{sel=JSON.parse(localStorage.getItem("hjSel")||"[]").filter(i=>BOOKS.some(b=>b.isbn===i))}catch(_){sel=[]}
+const saveSel=()=>{try{localStorage.setItem("hjSel",JSON.stringify(sel))}catch(_){}};
+function mailText(){const t=T[lang],L=sel.map(i=>BOOKS.find(b=>b.isbn===i)).filter(Boolean);
+ const v=id=>$(id).value.trim();
+ const subj=`[${t.types[rtype]}] ${L.length} title(s) - ${v("fCo")||v("fName")||"Hyejiwon catalog"}`;
+ const lines=[`${t.typeL}: ${t.types[rtype]}`,"",...L.map((b,k)=>`${k+1}. ${pick(b.title,lang)}${lang!=="ko"?" ("+b.title.ko+")":""} / ISBN ${b.isbn}`),"",
+  `${t.lName}: ${v("fName")}`,`${t.lCo}: ${v("fCo")}`,`${t.lCountry}: ${v("fCountry")}`,`${t.lEmail}: ${v("fEmail")}`];
+ if(v("fMsg"))lines.push("",v("fMsg"));
+ return {subj,body:lines.join("\n")};}
+const mailLink=f=>{const [a,b]=f("\u0001").split("\u0001");return esc(a)+`<a href="mailto:${MAIL}" target="_blank" rel="noopener">${MAIL}</a>`+esc(b)};
+const FONTS={ja:"Noto+Sans+JP:wght@400;500",zh:"Noto+Sans+SC:wght@400;500"},loaded={};
+function loadFont(l){if(!FONTS[l]||loaded[l])return;loaded[l]=1;const k=document.createElement("link");k.rel="stylesheet";k.href="https://fonts.googleapis.com/css2?family="+FONTS[l]+"&display=swap";document.head.appendChild(k);}
+document.addEventListener("error",e=>{const im=e.target;if(!(im instanceof HTMLImageElement)||!im.closest(".cover"))return;
+ const n=+(im.dataset.retry||0);if(n<2){im.dataset.retry=n+1;setTimeout(()=>{im.src=im.getAttribute("src").split("?")[0]+"?r="+(n+1)+"-"+Date.now()},600*(n+1));return;}
+ const c=im.closest(".cover");c.classList.remove("has-img");c.innerHTML=`<div class="ph"><b>${esc(im.dataset.t||"")}</b><small>${esc(im.dataset.b||"")}</small></div>`;},true);
+function drawTray(){const t=T[lang];$("tray").classList.toggle("on",sel.length>0);$("trayN").textContent=t.selN(sel.length);$("trayOpen").textContent=t.view;$("trayClear").textContent=t.clear;}
+function drawDlg(){const t=T[lang];
+ $("dlgH").textContent=t.dlgH;$("typeL").textContent=t.typeL;
+ ["lName","lCo","lCountry","lEmail","lMsg"].forEach(k=>$(k).textContent=t[k]);
+ $("send").textContent=t.send;$("copy").textContent=t.copy;$("close").textContent=t.close;$("hint").innerHTML=mailLink(t.hint);
+ $("dlgList").innerHTML=sel.length?sel.map(i=>{const b=BOOKS.find(x=>x.isbn===i);return b?`<li><span>${esc(pick(b.title,lang))}<small>ISBN ${esc(b.isbn)}</small></span><button type="button" data-rm="${esc(i)}" aria-label="remove">×</button></li>`:""}).join(""):`<li>${esc(t.none)}</li>`;
+ $("dlgType").querySelectorAll("label").forEach(n=>n.remove());
+ $("dlgType").insertAdjacentHTML("beforeend",t.types.map((y,k)=>`<label><input type="radio" name="rt" value="${k}" ${k===rtype?"checked":""}>${esc(y)}</label>`).join(""));
+ updMail();}
+function updMail(){const m=mailText();$("send").href="mailto:"+MAIL+"?subject="+encodeURIComponent(m.subj)+"&body="+encodeURIComponent(m.body);}
+const pick=(o,l)=>o&&(o[l]||o.ko)||"";
+
+function readHash(){const h=location.hash.slice(1).split("-");
+ if(T[h[0]])lang=h[0];if(BRANDS.some(b=>b.id===h[1]))brand=h[1];}
+function writeHash(){history.replaceState(null,"","#"+lang+"-"+brand);}
+
+function render(){
+ const t=T[lang],B=BRANDS.find(b=>b.id===brand);
+ document.documentElement.lang=HTMLLANG[lang];loadFont(lang);
+ $("langs").innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join("");
+ $("h1").textContent=t.h1;$("intro").textContent=t.intro;
+ $("stats").innerHTML=t.stats.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
+ $("brandsH").textContent=t.brandsH;
+ $("bgrid").innerHTML=BRANDS.map(b=>`<button class="brand" data-b="${b.id}" style="--c:${b.c}"><span class="dot" style="color:${b.ik}"><svg width="28" height="28" fill="currentColor"><use href="#i-${b.ic}"/></svg></span><h3>${esc(pick(b.name,lang))}</h3><span class="kind">${esc(pick(b.kind,lang))}</span><p>${esc(pick(b.text,lang))}</p><span class="go">${esc(t.go)} →</span></button>`).join("");
+ $("tabs").innerHTML=BRANDS.map(b=>`<button role="tab" data-b="${b.id}" aria-selected="${b.id===brand}" style="--c:${b.c}">${esc(pick(b.name,lang))}</button>`).join("");
+ document.documentElement.style.setProperty("--b",B.c);document.documentElement.style.setProperty("--bt",brand==="dajeongdagam"?"#2a2100":"#fff");
+ $("cats").innerHTML=B.cats?[["all",{ko:t.all,en:t.all,ja:t.all,zh:t.all}],...B.cats].map(([k,n])=>`<button data-c="${k}" aria-pressed="${k===cat}">${esc(pick(n,lang))}</button>`).join(""):"";
+ const order=B.cats?B.cats.map(c=>c[0]):[];
+ const list=BOOKS.filter(x=>x.brand===brand&&(!B.cats||cat==="all"||x.cat===cat)).map((x,i)=>[x,i]).sort((a,b)=>(order.indexOf(a[0].cat)-order.indexOf(b[0].cat))||(B.cats?(b[0].date||"").localeCompare(a[0].date||""):0)||(a[1]-b[1])).map(a=>a[0]);
+ $("sampleNote").textContent=list.some(x=>x.sample)?t.note:"";
+ const pages=Math.max(1,Math.ceil(list.length/PER));if(page>pages)page=pages;
+ const shown=list.slice((page-1)*PER,page*PER);
+ $("books").innerHTML=list.length?shown.map(x=>card(x,t,B)).join(""):`<div class="empty">${esc(t.empty)}</div>`;
+ $("pager").innerHTML=pages<2?"":`<button data-p="${page-1}" ${page===1?"disabled":""} aria-label="Previous">‹</button>`+
+  Array.from({length:pages},(_,i)=>`<button data-p="${i+1}" ${i+1===page?'aria-current="page"':""}>${i+1}</button>`).join("")+
+  `<button data-p="${page+1}" ${page===pages?"disabled":""} aria-label="Next">›</button>`;
+ $("cH").textContent=t.cH;$("cP").textContent=t.cP;
+ $("cRow").innerHTML=`<span>${esc(t.cName)}</span><a href="mailto:phyebella90@gmail.com">phyebella90@gmail.com</a>`;
+ $("howto").innerHTML=`<h3>${esc(t.howH)}</h3><ol>${t.howS.map((x,i)=>`<li><b>${i+1}</b><span>${esc(x)}</span></li>`).join("")}</ol><p>${mailLink(t.howN)}</p>`;
+ drawTray();if($("ov").classList.contains("on"))drawDlg();
+}
+function card(x,t,B){
+ const ti=pick(x.title,lang),orig=lang!=="ko"&&x.title.ko!==ti?x.title.ko:(lang==="ko"?x.title.en||"":"");
+ const d=x.desc[lang];
+ const au=x.author&&(lang==="ko"?x.author.ko:(x.author.en||x.author.ko));
+ const val=[au||"—",x.isbn||"—",x.pages?x.pages+"p":"—",x.price?t.won(x.price):"—"];
+ const cc=COVERS[x.title.ko],cv=cc&&cc[0];
+ const cov=cv?`<img src="${esc(cv)}" width="${cc[1]}" height="${cc[2]}" alt="${esc(ti)}" decoding="async" data-t="${esc(ti)}" data-b="${esc(pick(B.name,lang))}">`:`<div class="ph"><b>${esc(ti)}</b><small>${esc(pick(B.name,lang))}</small></div>`;
+ const rights=x.rights.length?`<div class="chips">${x.rights.map(r=>`<span class="chip"><b>${esc(pick(C[r.c],lang)||r.c)}</b><span>${esc(r.pub)}</span><span>${esc(r.year)}</span></span>`).join("")}</div>`:"";
+ return `<article class="book"><label class="pick" title="${esc(t.pick)}"><input type="checkbox" data-s="${esc(x.isbn)}" aria-label="${esc(t.pick)}" ${sel.includes(x.isbn)?"checked":""}></label><div class="cover${cv?" has-img":""}">${cov}</div><div>
+  <h3>${esc(ti)}${x.sample?`<span class="tag">${esc(t.sample)}</span>`:""}</h3>
+  <div class="sub">${esc([orig,x.date].filter(Boolean).join(" · "))}</div>
+  <dl class="meta">${t.f.slice(1).map((f,i)=>`<div><dt>${esc(f)}</dt><dd>${esc(val[i])}</dd></div>`).join("")}</dl>
+  <p class="desc${d?"":" todo"}">${esc(d||t.todo)}</p>
+  ${rights?`<div class="rights"><h4>${esc(t.rightsH)}</h4>${rights}</div>`:""}</div></article>`;
+}
+document.addEventListener("change",e=>{
+ const s=e.target.closest("[data-s]");if(s){const i=s.dataset.s;sel=s.checked?[...new Set([...sel,i])]:sel.filter(x=>x!==i);saveSel();drawTray();return;}
+ if(e.target.name==="rt"){rtype=+e.target.value;updMail();}
+});
+document.addEventListener("input",e=>{if(e.target.closest(".dlg"))updMail();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ov").classList.contains("on"))$("ov").classList.remove("on");});
+document.addEventListener("click",e=>{
+ if(e.target.closest("#trayOpen")){drawDlg();$("ov").classList.add("on");$("fName").focus();return;}
+ if(e.target.closest("#trayClear")){sel=[];saveSel();render();return;}
+ if(e.target.closest("#close")||e.target.id==="ov"){$("ov").classList.remove("on");return;}
+ const rm=e.target.closest("[data-rm]");if(rm){sel=sel.filter(x=>x!==rm.dataset.rm);saveSel();render();drawDlg();return;}
+ if(e.target.closest("#copy")){const m=mailText(),txt=`To: ${MAIL}\nSubject: ${m.subj}\n\n${m.body}`,b=$("copy");
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent=T[lang].copied;setTimeout(()=>b.textContent=T[lang].copy,1600)}).catch(()=>{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");b.textContent=T[lang].copied}catch(_){}ta.remove();});return;}
+ if(e.target.closest("[data-s]")||e.target.closest(".pick"))return;
+ const l=e.target.closest("[data-l]"),b=e.target.closest("[data-b]"),c=e.target.closest("[data-c]"),pg=e.target.closest("[data-p]");
+ if(pg){if(pg.disabled)return;page=+pg.dataset.p;render();$("list").scrollIntoView({behavior:"smooth"});return;}
+ if(l){lang=l.dataset.l;try{localStorage.setItem("hjLang",lang)}catch(_){}}
+ else if(b){brand=b.dataset.b;cat="all";page=1;if(b.classList.contains("brand"))$("list").scrollIntoView({behavior:"smooth"});}
+ else if(c){cat=c.dataset.c;page=1;}else return;
+ writeHash();render();
+});
+document.addEventListener("keydown",e=>{const tb=e.target.closest("[role=tab]");if(!tb||!["ArrowLeft","ArrowRight"].includes(e.key))return;
+ const i=BRANDS.findIndex(b=>b.id===brand),n=(i+(e.key==="ArrowRight"?1:BRANDS.length-1))%BRANDS.length;brand=BRANDS[n].id;cat="all";page=1;writeHash();render();
+ document.querySelector(`[role=tab][data-b=${brand}]`).focus();});
+try{const s=localStorage.getItem("hjLang");if(T[s])lang=s}catch(_){}
+readHash();
+addEventListener("hashchange",()=>{readHash();page=1;render()});
+render();
+}
+</script>
+</body>
+</html>
